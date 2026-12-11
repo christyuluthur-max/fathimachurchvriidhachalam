@@ -1,0 +1,2041 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>தூய பாத்திமா அன்னை ஆலயம் - நிதி மேலாண்மை (Live Sync)</title>
+  <script>
+    window.handleChurchImgError = function (imgEl) {
+      if (!imgEl || imgEl.dataset.fallbackApplied) return;
+      imgEl.dataset.fallbackApplied = "1";
+      imgEl.src = "https://placehold.co/240x180/0F2544/D4AF37?text=Fatima+Church";
+    };
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Tamil:wght@400;500;600;700&family=Noto+Serif+Tamil:wght@600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: { 800: "#173763", 900: "#0F2544", 950: "#09172B" },
+            ivory: "#FAF9F6",
+            gold: { 400: "#E0BC4B", 500: "#C59B27", 600: "#A8811B" }
+          },
+          fontFamily: {
+            sans: ["Inter", "Noto Sans Tamil", "sans-serif"],
+            serifTamil: ["Noto Serif Tamil", "serif"]
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-ivory text-navy-900 font-sans min-h-screen pb-20 sm:pb-10">
+  <!-- ==================== HEADER ==================== -->
+  <header class="bg-gradient-to-r from-navy-950 via-navy-900 to-navy-800 text-white border-b-2 border-gold-500 shadow-xl">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div class="flex items-center gap-4">
+        <div class="relative shrink-0">
+          <img
+            src="Our-Lady-of-Fatima-Church-–-Vridhachalam-1200x600_2.webp"
+            onerror="window.handleChurchImgError(this)"
+            alt="தூய பாத்திமா அன்னை ஆலயம்"
+            class="w-20 h-16 sm:w-28 sm:h-20 object-cover rounded-2xl border-2 border-gold-400 shadow-lg ring-2 ring-gold-500/30"
+          />
+          <span class="absolute -bottom-1.5 -right-1.5 bg-gold-500 text-navy-950 text-[10px] font-bold px-1.5 py-0.5 rounded-md shadow">
+            ✝ பங்கு
+          </span>
+        </div>
+        <div>
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-gold-500/15 border border-gold-400/40 mb-1">
+            <span class="text-gold-400 text-xs">✝</span>
+            <p class="text-[11px] sm:text-xs uppercase tracking-widest text-gold-400 font-bold">
+              கடலூர் - புதுவை உயர் மறைமாவட்டம்
+            </p>
+          </div>
+          <h1 class="font-serifTamil text-xl sm:text-3xl font-bold bg-gradient-to-r from-white via-amber-100 to-gold-400 bg-clip-text text-transparent drop-shadow-sm leading-snug">
+            தூய பாத்திமா அன்னை ஆலயம், விருத்தாச்சலம்
+          </h1>
+          <p class="text-xs sm:text-sm text-stone-300 font-medium">
+            Our Lady of Fatima Church • Real-Time Synchronous Parish Fund System
+          </p>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs & Live Cloud Status -->
+      <div class="flex flex-col items-start lg:items-end gap-2">
+        <div class="flex flex-wrap items-center gap-2">
+          <span id="cloudSyncBadge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-sky-500/20 text-sky-200 border border-sky-400/40">
+            🔄 நேரடி இணைப்பு தொடங்குகிறது...
+          </span>
+          <span id="lastSyncTimestamp" class="text-[10px] text-stone-300 hidden sm:inline"></span>
+          <button type="button" onclick="openCloudConfigModal()"
+            class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white/10 hover:bg-white/20 text-gold-300 border border-gold-400/30 transition">
+            ☁️ Cloud / PIN அமைப்பு
+          </button>
+        </div>
+        <nav class="flex flex-wrap items-center gap-2">
+          <button type="button" id="tab-btn-member" onclick="switchTab('member')"
+            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-gold-500 text-navy-950 shadow-sm transition">
+            பங்கு மக்கள் (Member Portal)
+          </button>
+          <button type="button" id="tab-btn-treasurer" onclick="switchTab('treasurer')"
+            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white/10 text-white hover:bg-white/20 transition">
+            பொருளாளர் (Treasurer)
+          </button>
+          <button type="button" id="tab-btn-collector" onclick="switchTab('collector')"
+            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white/10 text-white hover:bg-white/20 transition">
+            அன்பிய பொறுப்பாளர் (Ward Collector)
+          </button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Toast Banner -->
+  <div id="toastBanner" class="hidden fixed top-4 right-4 z-50 bg-navy-900 text-white border border-gold-400 px-4 py-3 rounded-xl shadow-xl text-xs sm:text-sm font-medium"></div>
+
+  <!-- Anbiyam Leader Lock Status Bar -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4">
+    <div id="leaderAuthBanner" class="bg-white rounded-2xl border border-stone-200/90 shadow-xs px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 text-xs sm:text-sm">
+        <span id="lockStatusIcon" class="w-8 h-8 rounded-full bg-rose-100 text-rose-700 flex items-center justify-center font-bold">🔒</span>
+        <div>
+          <p id="lockStatusTitle" class="font-bold text-navy-900">பார்வையாளர் நிலை (Read-Only Mode)</p>
+          <p id="lockStatusSub" class="text-xs text-stone-500">தரவுகளைச் சேர்க்கவோ திருத்தவோ அன்பியத் தலைவர் / பொருளாளர் PIN உள்ளிடவும். (நேரடி ஒத்திசைவு செயலில் உள்ளது)</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <button type="button" id="unlockLeaderBtn" onclick="openPinUnlockModal()"
+          class="px-3.5 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs font-semibold shadow-xs transition">
+          🔑 அன்பிய தலைவர் உள்நுழைவு (Leader PIN)
+        </button>
+        <button type="button" id="lockLeaderBtn" onclick="lockLeaderSession()"
+          class="hidden px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold shadow-xs transition">
+          🔒 பூட்டு (Lock)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MEMBER PORTAL VIEW ==================== -->
+  <section id="view-member" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 space-y-6">
+    <!-- Step 1 & 2: Anbiyam & Family Selection Bar -->
+    <div class="bg-white rounded-2xl border border-stone-200/90 shadow-sm p-5">
+      <div class="flex flex-col md:flex-row md:items-start justify-between gap-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 flex-1">
+          <!-- 1. Select Anbiyam with Add / Remove Controls -->
+          <div class="bg-ivory/50 p-3.5 rounded-xl border border-stone-200/80 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <label for="memberAnbiyamFilter" class="block text-xs font-semibold text-navy-900 uppercase tracking-wider">
+                1. அன்பியம் தேர்வு (Select Anbiyam)
+              </label>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" onclick="requireLeaderAuth(() => toggleMemberTopAddBox('anbiyam'))"
+                  class="px-2 py-0.5 rounded-md bg-emerald-700 text-white text-[11px] font-semibold hover:bg-emerald-800 transition">
+                  + சேர்
+                </button>
+                <button type="button" onclick="requireLeaderAuth(() => removeMemberTopItem('anbiyam'))"
+                  class="px-2 py-0.5 rounded-md bg-rose-600 text-white text-[11px] font-semibold hover:bg-rose-700 transition">
+                  − நீக்கு
+                </button>
+              </div>
+            </div>
+            <select id="memberAnbiyamFilter" onchange="onMemberAnbiyamChange()"
+              class="w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-sm font-medium text-navy-900 focus:border-gold-500 focus:ring-2 focus:ring-gold-500/20 outline-none">
+              <option value="">-- அன்பியத்தைத் தேர்ந்தெடுக்கவும் --</option>
+            </select>
+            <div id="memberTopAddBox-anbiyam" class="hidden flex gap-1.5 pt-1">
+              <input id="memberTopInput-anbiyam" type="text" placeholder="புதிய அன்பியம் பெயர்..."
+                class="flex-1 rounded-lg border border-stone-300 bg-white px-2.5 py-1.5 text-xs text-navy-900" />
+              <button type="button" onclick="addMemberTopItem('anbiyam')"
+                class="px-3 py-1.5 rounded-lg bg-navy-900 text-white text-xs font-semibold hover:bg-navy-800">
+                சேமி
+              </button>
+            </div>
+          </div>
+
+          <!-- 2. Anbiyam-wise Member List with Add / Remove Controls -->
+          <div class="bg-ivory/50 p-3.5 rounded-xl border border-stone-200/80 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <label for="memberFamilySelect" class="block text-xs font-semibold text-navy-900 uppercase tracking-wider">
+                2. அன்பிய வாரியான குடும்பம் / உறுப்பினர் தேர்வு (Anbiyam-wise Member List)
+              </label>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" onclick="requireLeaderAuth(() => toggleMemberTopAddBox('member'), document.getElementById('memberAnbiyamFilter')?.value)"
+                  class="px-2 py-0.5 rounded-md bg-emerald-700 text-white text-[11px] font-semibold hover:bg-emerald-800 transition">
+                  + சேர்
+                </button>
+                <button type="button" onclick="requireLeaderAuth(() => removeMemberTopItem('member'), document.getElementById('memberAnbiyamFilter')?.value)"
+                  class="px-2 py-0.5 rounded-md bg-rose-600 text-white text-[11px] font-semibold hover:bg-rose-700 transition">
+                  − நீக்கு
+                </button>
+              </div>
+            </div>
+            <select id="memberFamilySelect" onchange="onMemberFamilyChange()"
+              class="w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-sm font-medium text-navy-900 focus:border-gold-500 focus:ring-2 focus:ring-gold-500/20 outline-none">
+              <option value="">-- குடும்பம் / உறுப்பினரைத் தேர்ந்தெடுக்கவும் --</option>
+            </select>
+            <div id="memberTopAddBox-member" class="hidden space-y-1.5 pt-1 bg-white p-2.5 rounded-lg border border-stone-200">
+              <input id="memberTopInput-familyName" type="text" placeholder="குடும்பத் தலைவர் / உறுப்பினர் பெயர்..."
+                class="w-full rounded-lg border border-stone-300 px-2.5 py-1.5 text-xs text-navy-900" />
+              <div class="grid grid-cols-2 gap-1.5">
+                <input id="memberTopInput-mobile" type="tel" placeholder="கைபேசி எண் (Mobile)"
+                  class="rounded-lg border border-stone-300 px-2.5 py-1.5 text-xs text-navy-900" />
+                <input id="memberTopInput-address" type="text" placeholder="முகவரி (Address)"
+                  class="rounded-lg border border-stone-300 px-2.5 py-1.5 text-xs text-navy-900" />
+              </div>
+              <button type="button" onclick="addMemberTopItem('member')"
+                class="w-full py-1.5 rounded-lg bg-navy-900 text-white text-xs font-semibold hover:bg-navy-800">
+                குடும்பம் / உறுப்பினர் சேமி
+              </button>
+            </div>
+          </div>
+        </div>
+        <div id="memberSelectedActions" class="hidden flex items-center gap-2 pt-1">
+          <button type="button" onclick="openEditFamilyModal()"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-navy-900 text-white text-xs sm:text-sm font-semibold hover:bg-navy-800 shadow-sm transition">
+            ✏️ குடும்ப விவரம் திருத்து (Edit Family)
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Placeholder shown BEFORE a family is selected -->
+    <div id="memberSelectPrompt" class="bg-white rounded-2xl border-2 border-dashed border-gold-500/50 p-10 text-center shadow-sm">
+      <div class="w-14 h-14 mx-auto rounded-full bg-gold-500/10 text-gold-600 flex items-center justify-center mb-3">
+        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
+        </svg>
+      </div>
+      <h3 class="text-lg font-bold text-navy-900">குடும்பத்தைத் தேர்ந்தெடுக்கவும் / Please Select a Family</h3>
+      <p class="text-sm text-stone-600 max-w-md mx-auto mt-1">
+        மேலே உள்ள பட்டியலில் குடும்பத்தைத் தேர்ந்தெடுத்த பிறகே குடும்பத் தலைவர் பெயர், கைபேசி எண், முகவரி, உறுப்பினர்கள் மற்றும் நிதி/சந்தா விவரங்கள் காண்பிக்கப்படும்.
+      </p>
+    </div>
+
+    <!-- Family Details, Members & Fund Details (Visible ONLY after selecting a family) -->
+    <div id="memberFamilyDetailsContainer" class="hidden space-y-6">
+      <!-- Family Profile & Pending Dues Banner -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="lg:col-span-2 bg-white rounded-2xl border border-stone-200/90 shadow-sm p-6">
+          <div class="flex flex-wrap items-start justify-between gap-4 border-b border-stone-100 pb-4">
+            <div>
+              <span id="memberCardAnbiyam" class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-gold-500/15 text-navy-900 mb-2"></span>
+              <h2 id="memberCardName" class="text-xl sm:text-2xl font-bold text-navy-900"></h2>
+              <p id="memberCardId" class="text-xs text-stone-500 mt-0.5"></p>
+            </div>
+            <button type="button" onclick="openEditFamilyModal()"
+              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-stone-300 text-xs font-semibold text-navy-900 hover:bg-stone-50">
+              ✏️ திருத்து (Edit Mobile / Address / Members)
+            </button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 text-sm">
+            <div class="bg-ivory rounded-xl p-3.5 border border-stone-200/70">
+              <p class="text-xs text-stone-500 font-medium">கைபேசி எண் (Mobile Number)</p>
+              <p id="memberCardMobile" class="font-semibold text-navy-900 mt-0.5"></p>
+            </div>
+            <div class="bg-ivory rounded-xl p-3.5 border border-stone-200/70">
+              <p class="text-xs text-stone-500 font-medium">முகவரி (Address)</p>
+              <p id="memberCardAddress" class="font-semibold text-navy-900 mt-0.5"></p>
+            </div>
+          </div>
+          <!-- Family Members List -->
+          <div class="mt-5">
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-navy-900">குடும்ப உறுப்பினர்கள் (Family Members)</h3>
+              <button type="button" onclick="openEditFamilyModal()" class="text-xs font-semibold text-gold-600 hover:underline">
+                + உறுப்பினர் சேர் / திருத்து
+              </button>
+            </div>
+            <div id="memberFamilyRosterList" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+          </div>
+        </div>
+
+        <!-- Pending Annual Dues Card -->
+        <div class="bg-gradient-to-br from-navy-900 to-navy-800 text-white rounded-2xl shadow-md p-6 flex flex-col justify-between">
+          <div>
+            <p class="text-xs uppercase tracking-wider text-gold-400 font-semibold">நிலுவைத் தொகை (Pending Annual Dues)</p>
+            <p id="memberPendingAmount" class="text-3xl sm:text-4xl font-bold mt-2 text-white">₹0</p>
+            <p id="memberDueStatusText" class="text-xs text-stone-300 mt-1.5"></p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-white/15 space-y-2 text-xs">
+            <div class="flex justify-between">
+              <span class="text-stone-300">ஆண்டு சந்தா (Annual Subscription):</span>
+              <span id="memberAnnualTarget" class="font-semibold text-gold-400">₹1,200</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-stone-300">செலுத்தியது (Paid So Far):</span>
+              <span id="memberPaidAmount" class="font-semibold text-emerald-300">₹0</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Contribute & Receipt History for Selected Family -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-5 bg-white rounded-2xl border border-stone-200/90 shadow-sm p-6 space-y-4">
+          <div class="border-b border-stone-100 pb-3">
+            <h3 class="text-base font-bold text-navy-900">விரைவு பங்களிப்பு (Quick Contribute)</h3>
+            <p class="text-[11px] text-stone-500">உள்ளீடு செய்தவுடன் அனைத்து பொருளாளர் &amp; அன்பிய பொறுப்பாளர் திரைகளிலும் உடனடியாக ஒத்திசைக்கப்படும்</p>
+          </div>
+
+          <!-- 1. அன்பியம் (Anbiyam) Dropdown + Add/Remove -->
+          <div class="bg-ivory/70 p-3 rounded-xl border border-stone-200/80 space-y-2">
+            <div class="flex items-center justify-between">
+              <label for="qcAnbiyamSelect" class="text-xs font-bold text-navy-900">1. அன்பியம் (Anbiyam)</label>
+              <div class="flex items-center gap-1.5">
+                <button type="button" onclick="requireLeaderAuth(() => toggleQuickAddBox('anbiyam'))" class="px-2 py-0.5 rounded-md bg-emerald-700 text-white text-[11px] font-semibold hover:bg-emerald-800">+ சேர்</button>
+                <button type="button" onclick="requireLeaderAuth(() => removeQuickDropdownItem('anbiyam'))" class="px-2 py-0.5 rounded-md bg-rose-600 text-white text-[11px] font-semibold hover:bg-rose-700">− நீக்கு</button>
+              </div>
+            </div>
+            <select id="qcAnbiyamSelect" onchange="onQuickAnbiyamChange()" class="w-full rounded-lg border border-stone-300 bg-white px-2.5 py-2 text-xs font-medium text-navy-900"></select>
+            <div id="addBox-anbiyam" class="hidden flex gap-1.5 pt-1">
+              <input id="addInput-anbiyam" type="text" placeholder="புதிய அன்பியம் பெயர்..." class="flex-1 rounded-lg border border-stone-300 px-2.5 py-1 text-xs" />
+              <button type="button" onclick="addQuickDropdownItem('anbiyam')" class="px-3 py-1 rounded-lg bg-navy-900 text-white text-xs font-semibold">சேமி</button>
+            </div>
+          </div>
+
+          <!-- 2. குடும்பங்கள் (Families) Dropdown + Add/Remove + Subtitle for Family Members Detail -->
+          <div class="bg-ivory/70 p-3 rounded-xl border border-stone-200/80 space-y-2">
+            <div class="flex items-center justify-between">
+              <div>
+                <label for="qcFamilySelect" class="block text-xs font-bold text-navy-900">2. குடும்பங்கள் (Families)</label>
+                <span class="block text-[11px] text-gold-600 font-medium">குடும்ப உறுப்பினர்கள் விவரம் சேர்க்க (Add Family Members Detail)</span>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" onclick="requireLeaderAuth(() => toggleQuickAddBox('family'), document.getElementById('qcAnbiyamSelect')?.value)" class="px-2 py-0.5 rounded-md bg-emerald-700 text-white text-[11px] font-semibold hover:bg-emerald-800">+ சேர்</button>
+                <button type="button" onclick="requireLeaderAuth(() => removeQuickDropdownItem('family'), document.getElementById('qcAnbiyamSelect')?.value)" class="px-2 py-0.5 rounded-md bg-rose-600 text-white text-[11px] font-semibold hover:bg-rose-700">− நீக்கு</button>
+              </div>
+            </div>
+            <select id="qcFamilySelect" onchange="onQuickFamilyChange()" class="w-full rounded-lg border border-stone-300 bg-white px-2.5 py-2 text-xs font-medium text-navy-900"></select>
+            <div id="addBox-family" class="hidden space-y-1.5 pt-1 bg-white p-2.5 rounded-lg border border-stone-200">
+              <input id="addInput-family" type="text" placeholder="புதிய குடும்பத் தலைவர் பெயர்..." class="w-full rounded-lg border border-stone-300 px-2.5 py-1 text-xs" />
+              <div class="grid grid-cols-2 gap-1.5">
+                <input id="addInput-familyMobile" type="tel" placeholder="கைபேசி எண்" class="rounded-lg border border-stone-300 px-2 py-1 text-xs" />
+                <input id="addInput-familyAddress" type="text" placeholder="முகவரி" class="rounded-lg border border-stone-300 px-2 py-1 text-xs" />
+              </div>
+              <button type="button" onclick="addQuickDropdownItem('family')" class="w-full py-1 rounded-lg bg-navy-900 text-white text-xs font-semibold">குடும்பம் சேமி</button>
+            </div>
+            <div class="flex items-center justify-between pt-1 border-t border-stone-200/70">
+              <span id="qcSelectedFamilyMembersCount" class="text-[11px] text-stone-600">உறுப்பினர்கள்: 0</span>
+              <button type="button" onclick="openEditFamilyModal(document.getElementById('qcFamilySelect')?.value || selectedFamilyId)"
+                class="text-[11px] font-semibold text-navy-900 bg-gold-500/20 hover:bg-gold-500/30 px-2.5 py-1 rounded-md">
+                + குடும்ப உறுப்பினர்கள் விவரம் சேர்க்க
+              </button>
+            </div>
+          </div>
+
+          <!-- 3. சந்தா (Subscription) Dropdown + Add/Remove -->
+          <div class="bg-ivory/70 p-3 rounded-xl border border-stone-200/80 space-y-2">
+            <div class="flex items-center justify-between">
+              <label for="qcSandhaSelect" class="text-xs font-bold text-navy-900">3. சந்தா (Subscription)</label>
+              <div class="flex items-center gap-1.5">
+                <button type="button" onclick="requireLeaderAuth(() => toggleQuickAddBox('sandha'))" class="px-2 py-0.5 rounded-md bg-emerald-700 text-white text-[11px] font-semibold hover:bg-emerald-800">+ சேர்</button>
+                <button type="button" onclick="requireLeaderAuth(() => removeQuickDropdownItem('sandha'))" class="px-2 py-0.5 rounded-md bg-rose-600 text-white text-[11px] font-semibold hover:bg-rose-700">− நீக்கு</button>
+              </div>
+            </div>
+            <select id="qcSandhaSelect" onchange="onQuickCategorySelect('sandha')" class="w-full rounded-lg border border-stone-300 bg-white px-2.5 py-2 text-xs font-medium text-navy-900"></select>
+            <div id="addBox-sandha" class="hidden flex gap-1.5 pt-1">
+              <input id="addInput-sandha" type="text" placeholder="புதிய சந்தா வகை..." class="flex-1 rounded-lg border border-stone-300 px-2.5 py-1 text-xs" />
+              <button type="button" onclick="addQuickDropdownItem('sandha')" class="px-3 py-1 rounded-lg bg-navy-900 text-white text-xs font-semibold">சேமி</button>
+            </div>
+          </div>
+
+          <!-- 4. வரி (Church Tax) Dropdown + Add/Remove -->
+          <div class="bg-ivory/70 p-3 rounded-xl border border-stone-200/80 space-y-2">
+            <div class="flex items-center justify-between">
+              <label for="qcVariSelect" class="text-xs font-bold text-navy-900">4. வரி (Church Tax)</label>
+              <div class="flex items-center gap-1.5">
+                <button type="button" onclick="requireLeaderAuth(() => toggleQuickAddBox('vari'))" class="px-2 py-0.5 rounded-md bg-emerald-700 text-white text-[11px] font-semibold hover:bg-emerald-800">+ சேர்</button>
+                <button type="button" onclick="requireLeaderAuth(() => removeQuickDropdownItem('vari'))" class="px-2 py-0.5 rounded-md bg-rose-600 text-white text-[11px] font-semibold hover:bg-rose-700">− நீக்கு</button>
+              </div>
+            </div>
+            <select id="qcVariSelect" onchange="onQuickCategorySelect('vari')" class="w-full rounded-lg border border-stone-300 bg-white px-2.5 py-2 text-xs font-medium text-navy-900"></select>
+            <div id="addBox-vari" class="hidden flex gap-1.5 pt-1">
+              <input id="addInput-vari" type="text" placeholder="புதிய வரி வகை..." class="flex-1 rounded-lg border border-stone-300 px-2.5 py-1 text-xs" />
+              <button type="button" onclick="addQuickDropdownItem('vari')" class="px-3 py-1 rounded-lg bg-navy-900 text-white text-xs font-semibold">சேமி</button>
+            </div>
+          </div>
+
+          <!-- 5. நன்கொடைகள் (Donations) Dropdown + Add/Remove -->
+          <div class="bg-ivory/70 p-3 rounded-xl border border-stone-200/80 space-y-2">
+            <div class="flex items-center justify-between">
+              <label for="qcDonationSelect" class="text-xs font-bold text-navy-900">5. நன்கொடைகள் (Donations)</label>
+              <div class="flex items-center gap-1.5">
+                <button type="button" onclick="requireLeaderAuth(() => toggleQuickAddBox('donation'))" class="px-2 py-0.5 rounded-md bg-emerald-700 text-white text-[11px] font-semibold hover:bg-emerald-800">+ சேர்</button>
+                <button type="button" onclick="requireLeaderAuth(() => removeQuickDropdownItem('donation'))" class="px-2 py-0.5 rounded-md bg-rose-600 text-white text-[11px] font-semibold hover:bg-rose-700">− நீக்கு</button>
+              </div>
+            </div>
+            <select id="qcDonationSelect" onchange="onQuickCategorySelect('donation')" class="w-full rounded-lg border border-stone-300 bg-white px-2.5 py-2 text-xs font-medium text-navy-900"></select>
+            <div id="addBox-donation" class="hidden flex gap-1.5 pt-1">
+              <input id="addInput-donation" type="text" placeholder="புதிய நன்கொடை வகை..." class="flex-1 rounded-lg border border-stone-300 px-2.5 py-1 text-xs" />
+              <button type="button" onclick="addQuickDropdownItem('donation')" class="px-3 py-1 rounded-lg bg-navy-900 text-white text-xs font-semibold">சேமி</button>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-navy-900 mb-1">தொகை (Amount ₹)</label>
+            <input id="quickAmountInput" type="number" min="1" placeholder="உதா: 500"
+              class="w-full rounded-xl border border-stone-300 bg-ivory px-3.5 py-2.5 text-sm font-semibold text-navy-900" />
+          </div>
+          <div class="grid grid-cols-3 gap-2 pt-1">
+            <button type="button" onclick="recordMemberContribution('Cash')"
+              class="py-2.5 px-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold shadow-sm">
+              💵 ரொக்கம் (Cash)
+            </button>
+            <button type="button" onclick="recordMemberContribution('UPI')"
+              class="py-2.5 px-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs font-semibold shadow-sm">
+              📱 UPI
+            </button>
+            <button type="button" onclick="recordMemberContribution('Card')"
+              class="py-2.5 px-2 rounded-xl bg-gold-600 hover:bg-gold-500 text-white text-xs font-semibold shadow-sm">
+              💳 Card
+            </button>
+          </div>
+        </div>
+
+        <!-- Family Receipts Table -->
+        <div class="lg:col-span-7 bg-white rounded-2xl border border-stone-200/90 shadow-sm p-6">
+          <div class="flex items-center justify-between border-b border-stone-100 pb-3 mb-4">
+            <h3 class="text-base font-bold text-navy-900">ரசீது விவரங்கள் (Family Receipts)</h3>
+            <span class="text-xs text-stone-500">தமிழ் &amp; English</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs sm:text-sm">
+              <thead>
+                <tr class="border-b border-stone-200 text-stone-500">
+                  <th class="py-2 pr-3">ரசீது எண்</th>
+                  <th class="py-2 pr-3">தேதி</th>
+                  <th class="py-2 pr-3">வகை</th>
+                  <th class="py-2 pr-3">தொகை</th>
+                  <th class="py-2 text-right">பதிவிறக்கம்</th>
+                </tr>
+              </thead>
+              <tbody id="memberReceiptTableBody" class="divide-y divide-stone-100"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== TREASURER ADMIN DASHBOARD ==================== -->
+  <section id="view-treasurer" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 space-y-6">
+    <div class="flex flex-wrap items-center justify-between gap-4 bg-white rounded-2xl border border-stone-200/90 p-5 shadow-sm">
+      <div>
+        <h2 class="text-lg sm:text-xl font-bold text-navy-900">பொருளாளர் நிர்வாகப் பலகை (Treasurer Admin Dashboard)</h2>
+        <p class="text-xs text-stone-500">அனைத்து அன்பிய பொறுப்பாளர்களும் உள்ளிடும் தரவுகள் இங்கே நேரடியாக ஒத்திசைக்கப்படும்</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2.5">
+        <button type="button" onclick="downloadConsolidatedPDF('ALL')"
+          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gold-600 hover:bg-gold-500 text-white text-xs sm:text-sm font-semibold shadow-sm transition">
+          📥 அனைத்து அன்பிய ஒருங்கிணைந்த PDF (Download All Anbiyam PDF)
+        </button>
+      </div>
+    </div>
+
+    <!-- KPI Cards -->
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+      <div class="bg-white rounded-2xl border border-stone-200 p-5 shadow-sm">
+        <p class="text-xs font-semibold text-stone-500 uppercase">மொத்த வசூல் (Total Collected)</p>
+        <p id="treasurerTotalCollected" class="text-2xl sm:text-3xl font-bold text-navy-900 mt-1">₹0</p>
+      </div>
+      <div class="bg-white rounded-2xl border border-stone-200 p-5 shadow-sm">
+        <p class="text-xs font-semibold text-stone-500 uppercase">மொத்த நிலுவை (Total Pending Dues)</p>
+        <p id="treasurerTotalPending" class="text-2xl sm:text-3xl font-bold text-rose-600 mt-1">₹0</p>
+      </div>
+      <div class="bg-white rounded-2xl border border-stone-200 p-5 shadow-sm">
+        <p class="text-xs font-semibold text-stone-500 uppercase">பதிவான குடும்பங்கள் (Total Families)</p>
+        <p id="treasurerTotalFamilies" class="text-2xl sm:text-3xl font-bold text-emerald-700 mt-1">0</p>
+      </div>
+    </div>
+
+    <!-- Select Family in Treasurer View to inspect/edit details -->
+    <div class="bg-white rounded-2xl border border-stone-200 shadow-sm p-6 space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-stone-100 pb-4">
+        <div class="flex-1">
+          <label for="treasurerFamilySelect" class="block text-xs font-bold uppercase text-navy-900 mb-1">
+            குடும்ப விவரம் &amp; நிதி காண்க / திருத்து (Select Family to View or Edit Details)
+          </label>
+          <select id="treasurerFamilySelect" onchange="renderTreasurerSelectedFamily()"
+            class="w-full sm:w-96 rounded-xl border border-stone-300 bg-ivory px-3.5 py-2.5 text-sm font-medium text-navy-900">
+            <option value="">-- குடும்பத்தைத் தேர்ந்தெடுக்கவும் (Select a Family) --</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="treasurerFamilyPlaceholder" class="py-6 text-center text-xs sm:text-sm text-stone-500 bg-ivory rounded-xl border border-dashed border-stone-300">
+        குடும்பத்தின் பெயர், முகவரி, கைபேசி எண், உறுப்பினர்கள் மற்றும் நிதி விவரங்களைக் காண மேலே உள்ள பட்டியலில் குடும்பத்தைத் தேர்ந்தெடுக்கவும்.
+      </div>
+      <div id="treasurerFamilyDetailCard" class="hidden"></div>
+    </div>
+  </section>
+
+  <!-- ==================== WARD / ZONE COLLECTOR VIEW ==================== -->
+  <section id="view-collector" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 space-y-6">
+    <div class="bg-white rounded-2xl border border-stone-200/90 p-5 shadow-sm flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 flex-1">
+        <div>
+          <label for="collectorAnbiyamSelect" class="block text-xs font-semibold text-navy-900 uppercase mb-1">
+            1. அன்பியம் தேர்வு (Select Collector's Anbiyam)
+          </label>
+          <select id="collectorAnbiyamSelect" onchange="onCollectorAnbiyamChange()"
+            class="w-full rounded-xl border border-stone-300 bg-ivory px-3.5 py-2.5 text-sm font-semibold text-navy-900">
+          </select>
+        </div>
+        <div>
+          <label for="collectorFamilySelect" class="block text-xs font-semibold text-navy-900 uppercase mb-1">
+            2. குடும்பம் தேர்வு (Select Family to View/Edit)
+          </label>
+          <select id="collectorFamilySelect" onchange="renderCollectorSelectedFamily()"
+            class="w-full rounded-xl border border-stone-300 bg-ivory px-3.5 py-2.5 text-sm font-semibold text-navy-900">
+            <option value="">-- குடும்பத்தைத் தேர்ந்தெடுக்கவும் (Select a Family) --</option>
+          </select>
+        </div>
+      </div>
+      <div>
+        <button type="button" onclick="downloadConsolidatedPDF('WARD')"
+          class="w-full lg:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs sm:text-sm font-semibold shadow-sm transition">
+          📥 அன்பிய ஒருங்கிணைந்த PDF பதிவிறக்கம் (Download Anbiyam PDF)
+        </button>
+      </div>
+    </div>
+
+    <div id="collectorFamilyPlaceholder" class="bg-white rounded-2xl border-2 border-dashed border-stone-300 p-8 text-center text-sm text-stone-500">
+      தேர்ந்தெடுக்கப்பட்ட அன்பியத்தின் குடும்பத்தை மேலே தேர்வு செய்த பிறகே பெயர், முகவரி, உறுப்பினர்கள் மற்றும் சந்தா விவரங்கள் காண்பிக்கப்படும்.
+    </div>
+    <div id="collectorSelectedFamilyCard" class="hidden"></div>
+  </section>
+
+  <!-- ==================== PIN UNLOCK MODAL FOR ANBIYAM LEADERS ==================== -->
+  <div id="pinUnlockModal" class="hidden fixed inset-0 z-50 bg-navy-950/65 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-stone-200 p-6 space-y-4">
+      <div class="flex items-center justify-between border-b border-stone-100 pb-3">
+        <div>
+          <h3 class="text-base sm:text-lg font-bold text-navy-900">🔑 அன்பிய தலைவர் பாதுகாப்பு சரிபார்ப்பு</h3>
+          <p class="text-xs text-stone-500">அன்பியத் தலைவர் அல்லது பொருளாளர் PIN உள்ளிடவும்</p>
+        </div>
+        <button type="button" onclick="closePinUnlockModal()" class="p-1.5 rounded-lg text-stone-500 hover:bg-stone-100">✕</button>
+      </div>
+      <div class="space-y-3">
+        <div>
+          <label class="block text-xs font-semibold text-navy-900 mb-1">அன்பியம் தேர்வு (Select Anbiyam)</label>
+          <select id="pinAnbiyamSelect" class="w-full rounded-xl border border-stone-300 bg-ivory px-3 py-2 text-sm text-navy-900">
+            <option value="TREASURER">பொருளாளர் (Parish Treasurer - All Anbiyams)</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-navy-900 mb-1">ரகசிய PIN எண் (4-6 Digit PIN)</label>
+          <input id="pinCodeInput" type="password" inputmode="numeric" maxlength="8" placeholder="உதா: 1111"
+            onkeydown="if(event.key==='Enter') verifyLeaderPin()"
+            class="w-full rounded-xl border border-stone-300 px-3.5 py-2.5 text-base font-bold tracking-widest text-navy-900" />
+        </div>
+        <div class="bg-amber-50 border border-amber-200 rounded-xl p-2.5 text-[11px] text-amber-900">
+          <strong>ஆரம்ப இயல்புநிலை PIN (Default PINs):</strong><br/>
+          • புனித அந்தோணியார் அன்பியம்: <b>1111</b> | புனித செபஸ்தியார்: <b>2222</b><br/>
+          • புனித வளனார்: <b>3333</b> | அன்னை தெரசா: <b>4444</b> | பொருளாளர்: <b>9999</b><br/>
+          <span class="text-stone-600">(மேலே உள்ள "Cloud / PIN அமைப்பு" வழியாக எப்போது வேண்டுமானாலும் PIN மாற்றலாம்)</span>
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button type="button" onclick="closePinUnlockModal()" class="px-4 py-2 rounded-xl border border-stone-300 text-xs font-semibold text-stone-700">ரத்து</button>
+        <button type="button" onclick="verifyLeaderPin()" class="px-5 py-2 rounded-xl bg-navy-900 text-white text-xs font-semibold hover:bg-navy-800">உள்நுழை (Unlock)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CLOUD SYNC & PIN SETTINGS MODAL ==================== -->
+  <div id="cloudConfigModal" class="hidden fixed inset-0 z-50 bg-navy-950/65 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-stone-200 p-6 space-y-5">
+      <div class="flex items-center justify-between border-b border-stone-100 pb-3">
+        <div>
+          <h3 class="text-lg font-bold text-navy-900">☁️ நேரடி ஒத்திசைவு (Live Sync) &amp; PIN அமைப்பு</h3>
+          <p class="text-xs text-stone-500">Multi-Device Real-Time Synchronous Cloud &amp; Anbiyam Leader PIN Management</p>
+        </div>
+        <button type="button" onclick="closeCloudConfigModal()" class="p-1.5 rounded-lg text-stone-500 hover:bg-stone-100">✕</button>
+      </div>
+
+      <!-- Cloud Database Config -->
+      <div class="space-y-2.5 bg-ivory p-4 rounded-xl border border-stone-200">
+        <h4 class="text-xs font-bold uppercase text-navy-900">1. நேரடி ஒத்திசைவு டேட்டாபேஸ் (Firebase Realtime Database URL)</h4>
+        <p class="text-[11px] text-stone-600">
+          அனைத்து பொருளாளர்கள் மற்றும் அன்பிய பொறுப்பாளர்களின் சாதனங்களுக்கும் தானியங்கி நேரடி ஒத்திசைவு (Real-Time SSE Stream) இணைக்கப்பட்டுள்ளது.
+        </p>
+        <input id="firebaseDbUrlInput" type="url" placeholder="https://fathima-church-vridhachalam-default-rtdb.asia-southeast1.firebasedatabase.app"
+          class="w-full rounded-xl border border-stone-300 bg-white px-3 py-2 text-xs text-navy-900" />
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="saveFirebaseDbUrl()" class="px-3.5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold">
+            ☁️ ஆன்லைன் இணைப்பைச் சேமி &amp; Sync செய்
+          </button>
+          <button type="button" onclick="forcePullFromCloud()" class="px-3.5 py-2 rounded-xl border border-stone-300 bg-white hover:bg-stone-50 text-navy-900 text-xs font-semibold">
+            🔄 ஆன்லைனிலிருந்து தரவுகளைப் புதுப்பி
+          </button>
+        </div>
+      </div>
+
+      <!-- Leader PIN Configuration -->
+      <div class="space-y-2.5 bg-ivory p-4 rounded-xl border border-stone-200">
+        <div class="flex items-center justify-between">
+          <h4 class="text-xs font-bold uppercase text-navy-900">2. அன்பியத் தலைவர்களுக்கான PIN எண்கள் (Leader PINs)</h4>
+          <span class="text-[11px] text-gold-600 font-semibold">பொருளாளர் PIN தேவை</span>
+        </div>
+        <div id="pinSettingsList" class="space-y-2"></div>
+        <button type="button" onclick="saveUpdatedPins()" class="px-4 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs font-semibold">
+          🔐 புதிய PIN எண்களைச் சேமி
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== EDIT FAMILY MODAL (Mobile, Address & Members) ==================== -->
+  <div id="editFamilyModal" class="hidden fixed inset-0 z-50 bg-navy-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-stone-200 p-6 space-y-5">
+      <div class="flex items-center justify-between border-b border-stone-100 pb-3">
+        <div>
+          <h3 class="text-lg font-bold text-navy-900">குடும்ப விவரம் திருத்து (Edit Family Details)</h3>
+          <p id="editModalFamilyTitle" class="text-xs text-stone-500"></p>
+        </div>
+        <button type="button" onclick="closeEditFamilyModal()" class="p-2 rounded-lg text-stone-500 hover:bg-stone-100">✕</button>
+      </div>
+
+      <div class="space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-navy-900 mb-1">குடும்பத் தலைவர் பெயர் (Head of Family)</label>
+            <input id="editFamilyHeadInput" type="text" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm text-navy-900" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-navy-900 mb-1">கைபேசி எண் (Mobile Number)</label>
+            <input id="editFamilyMobileInput" type="tel" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm text-navy-900" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-navy-900 mb-1">முகவரி (Address)</label>
+          <textarea id="editFamilyAddressInput" rows="2" class="w-full rounded-xl border border-stone-300 px-3 py-2 text-sm text-navy-900"></textarea>
+        </div>
+
+        <!-- Family Members Editor -->
+        <div class="border-t border-stone-200 pt-4">
+          <div class="flex items-center justify-between mb-2">
+            <label class="text-xs font-bold uppercase text-navy-900">குடும்ப உறுப்பினர்கள் (Family Members)</label>
+          </div>
+          <div id="editMembersListContainer" class="space-y-2 mb-3"></div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 bg-ivory p-3 rounded-xl border border-stone-200">
+            <input id="newMemberNameInput" type="text" placeholder="உறுப்பினர் பெயர் (Name)" class="rounded-lg border border-stone-300 px-2.5 py-1.5 text-xs" />
+            <input id="newMemberRelationInput" type="text" placeholder="உறவு (மனைவி/மகன்/மகள்)" class="rounded-lg border border-stone-300 px-2.5 py-1.5 text-xs" />
+            <div class="flex gap-1.5">
+              <input id="newMemberAgeInput" type="number" placeholder="வயது" class="w-16 rounded-lg border border-stone-300 px-2 py-1.5 text-xs" />
+              <button type="button" onclick="addMemberInModal()" class="flex-1 rounded-lg bg-gold-600 text-white text-xs font-semibold px-2 py-1.5 hover:bg-gold-500">
+                + சேர்
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex justify-end gap-2 pt-3 border-t border-stone-100">
+        <button type="button" onclick="closeEditFamilyModal()" class="px-4 py-2 rounded-xl border border-stone-300 text-xs font-semibold text-stone-700">ரத்து (Cancel)</button>
+        <button type="button" onclick="saveFamilyDetails()" class="px-5 py-2 rounded-xl bg-navy-900 text-white text-xs font-semibold hover:bg-navy-800">சேமி (Save Changes)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== INITIALIZATION & REAL-TIME SYNC LOGIC ==================== -->
+  <script>
+    const STORAGE_KEY = "fatima_church_fund_data_v6";
+    const CLOUD_URL_KEY = "fatima_church_firebase_rtdb_url";
+    const DEFAULT_FIREBASE_RTDB_URL = "https://fathima-church-vridhachalam-default-rtdb.asia-southeast1.firebasedatabase.app";
+    const CLIENT_SESSION_ID = "client_" + Math.random().toString(36).slice(2, 10);
+
+    const DEFAULT_STATE = {
+      anbiyams: [
+        "புனித அந்தோணியார் அன்பியம் (St. Antony)",
+        "புனித செபஸ்தியார் அன்பியம் (St. Sebastian)",
+        "புனித வளனார் அன்பியம் (St. Joseph)",
+        "அன்னை தெரசா அன்பியம் (St. Teresa)"
+      ],
+      leaderPins: {
+        "TREASURER": "9999",
+        "புனித அந்தோணியார் அன்பியம் (St. Antony)": "1111",
+        "புனித செபஸ்தியார் அன்பியம் (St. Sebastian)": "2222",
+        "புனித வளனார் அன்பியம் (St. Joseph)": "3333",
+        "அன்னை தெரசா அன்பியம் (St. Teresa)": "4444"
+      },
+      sandhaOptions: [
+        "மாதாந்திர குடும்ப சந்தா (Monthly Subscription)",
+        "ஆண்டு குடும்ப சந்தா (Annual Subscription)"
+      ],
+      variOptions: [
+        "ஆலய திருவிழா வரி (Church Festival Tax)",
+        "பங்கு பராமரிப்பு வரி (Parish Maintenance Tax)"
+      ],
+      donationOptions: [
+        "ஆலய திருப்பணி நன்கொடை (Church Renovation)",
+        "ஏழைகள் நல நிதி (Poor & Charity Fund)",
+        "திருப்பலி நன்கொடை (Mass Offering)"
+      ],
+      families: [
+        {
+          id: "FAM-101",
+          anbiyam: "புனித அந்தோணியார் அன்பியம் (St. Antony)",
+          headName: "திரு. ஆரோக்கியசாமி (Arockiasamy)",
+          mobile: "98423 45120",
+          address: "12, பாத்திமா நகர், விருத்தாச்சலம் - 606001",
+          annualDue: 1200,
+          paidAmount: 800,
+          members: [
+            { name: "திரு. ஆரோக்கியசாமி", relation: "குடும்பத் தலைவர்", age: 52 },
+            { name: "திருமதி. மேரி ஜோசப்", relation: "மனைவி", age: 47 },
+            { name: "செல்வன். பிரவீன்", relation: "மகன்", age: 21 }
+          ],
+          receipts: [
+            { receiptNo: "FP-2026-001", date: "2026-01-18", category: "சந்தா (Subscription)", amount: 800, mode: "UPI" }
+          ]
+        },
+        {
+          id: "FAM-102",
+          anbiyam: "புனித அந்தோணியார் அன்பியம் (St. Antony)",
+          headName: "திரு. ஜோசப் ராஜ் (Joseph Raj)",
+          mobile: "94431 78210",
+          address: "45, ஆலயத் தெரு, விருத்தாச்சலம் - 606001",
+          annualDue: 1200,
+          paidAmount: 1200,
+          members: [
+            { name: "திரு. ஜோசப் ராஜ்", relation: "குடும்பத் தலைவர்", age: 44 },
+            { name: "திருமதி. நிர்மலா", relation: "மனைவி", age: 39 }
+          ],
+          receipts: [
+            { receiptNo: "FP-2026-004", date: "2026-02-02", category: "சந்தா (Subscription)", amount: 1200, mode: "Cash" }
+          ]
+        },
+        {
+          id: "FAM-201",
+          anbiyam: "புனித செபஸ்தியார் அன்பியம் (St. Sebastian)",
+          headName: "திரு. அந்தோணி தாஸ் (Antony Dass)",
+          mobile: "97865 11234",
+          address: "8, கடலூர் சாலை, விருத்தாச்சலம் - 606001",
+          annualDue: 1200,
+          paidAmount: 500,
+          members: [
+            { name: "திரு. அந்தோணி தாஸ்", relation: "குடும்பத் தலைவர்", age: 58 },
+            { name: "திருமதி. லூர்து மேரி", relation: "மனைவி", age: 53 }
+          ],
+          receipts: [
+            { receiptNo: "FP-2026-009", date: "2026-02-14", category: "வரி (Church Tax)", amount: 500, mode: "Cash" }
+          ]
+        },
+        {
+          id: "FAM-301",
+          anbiyam: "புனித வளனார் அன்பியம் (St. Joseph)",
+          headName: "திரு. சவரிமுத்து (Savarimuthu)",
+          mobile: "99442 66789",
+          address: "22, புதுப்பேட்டை, விருத்தாச்சலம் - 606001",
+          annualDue: 1200,
+          paidAmount: 0,
+          members: [
+            { name: "திரு. சவரிமுத்து", relation: "குடும்பத் தலைவர்", age: 61 }
+          ],
+          receipts: []
+        }
+      ],
+      updatedAt: 0,
+      lastModifiedBy: ""
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    }
+
+    let appState = loadState();
+    function ensureStateArrays(stateObj) {
+      if (!Array.isArray(stateObj.anbiyams) || stateObj.anbiyams.length === 0) {
+        stateObj.anbiyams = [...DEFAULT_STATE.anbiyams];
+      }
+      if (!Array.isArray(stateObj.families)) {
+        stateObj.families = [...DEFAULT_STATE.families];
+      }
+      if (!Array.isArray(stateObj.sandhaOptions)) {
+        stateObj.sandhaOptions = [...DEFAULT_STATE.sandhaOptions];
+      }
+      if (!Array.isArray(stateObj.variOptions)) {
+        stateObj.variOptions = [...DEFAULT_STATE.variOptions];
+      }
+      if (!Array.isArray(stateObj.donationOptions)) {
+        stateObj.donationOptions = [...DEFAULT_STATE.donationOptions];
+      }
+      if (!stateObj.leaderPins || typeof stateObj.leaderPins !== "object") {
+        stateObj.leaderPins = { ...DEFAULT_STATE.leaderPins };
+      }
+      stateObj.families.forEach(f => {
+        if (!Array.isArray(f.members)) f.members = [];
+        if (!Array.isArray(f.receipts)) f.receipts = [];
+      });
+    }
+    ensureStateArrays(appState);
+
+    let selectedFamilyId = "";
+    let editingFamilyId = "";
+    let modalMembersDraft = [];
+    let lastSelectedQuickCategory = "";
+
+    // Session Leader Auth: null (locked) | "TREASURER" | "<Anbiyam Name>"
+    let unlockedLeaderScope = null;
+    let pendingAuthCallback = null;
+
+    // Real-time stream & polling handles
+    let realtimeEventSource = null;
+    let fallbackPollTimer = null;
+    let offlineRetryQueue = false;
+    let isPushing = false;
+
+    function getCloudDbUrl() {
+      const urlParam = new URLSearchParams(window.location.search).get("db");
+      if (urlParam) {
+        localStorage.setItem(CLOUD_URL_KEY, urlParam.replace(/\/+$/, ""));
+      }
+      const saved = localStorage.getItem(CLOUD_URL_KEY) || DEFAULT_FIREBASE_RTDB_URL;
+      return saved ? saved.replace(/\/+$/, "") : DEFAULT_FIREBASE_RTDB_URL;
+    }
+
+    function updateCloudBadge(status, text) {
+      const badge = document.getElementById("cloudSyncBadge");
+      if (!badge) return;
+      if (status === "online") {
+        badge.className = "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-500/20 text-emerald-200 border border-emerald-400/40";
+      } else if (status === "syncing") {
+        badge.className = "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-sky-500/20 text-sky-200 border border-sky-400/40";
+      } else {
+        badge.className = "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-500/20 text-amber-200 border border-amber-400/30";
+      }
+      badge.textContent = text;
+    }
+
+    function updateLastSyncTimeDisplay(ts) {
+      const el = document.getElementById("lastSyncTimestamp");
+      if (!el || !ts) return;
+      const d = new Date(ts);
+      el.textContent = `ஒத்திசைவு: ${d.toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", second: "2-digit" })}`;
+    }
+
+    // Apply incoming cloud snapshot smoothly while preserving open dropdown selections
+    function applyIncomingCloudData(remoteData, notifyUser = false) {
+      if (!remoteData || typeof remoteData !== "object" || !Array.isArray(remoteData.families)) {
+        return;
+      }
+      const incomingTs = Number(remoteData.updatedAt || 0);
+      const currentTs = Number(appState.updatedAt || 0);
+
+      // Ignore stale snapshots or echo of our own just-pushed write
+      if (incomingTs < currentTs) return;
+      if (incomingTs === currentTs && remoteData.lastModifiedBy === CLIENT_SESSION_ID) return;
+
+      ensureStateArrays(remoteData);
+      appState = remoteData;
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {}
+
+      // Preserve current user selections across re-render
+      const preserveSelectedFam = selectedFamilyId;
+      const preserveTreasurerFam = document.getElementById("treasurerFamilySelect")?.value || "";
+      const preserveCollectorFam = document.getElementById("collectorFamilySelect")?.value || "";
+
+      refreshAllViews(preserveCollectorFam);
+
+      if (preserveTreasurerFam) {
+        const tSel = document.getElementById("treasurerFamilySelect");
+        if (tSel && appState.families.some(f => f.id === preserveTreasurerFam)) {
+          tSel.value = preserveTreasurerFam;
+          renderTreasurerSelectedFamily();
+        }
+      }
+      if (preserveSelectedFam && appState.families.some(f => f.id === preserveSelectedFam)) {
+        selectedFamilyId = preserveSelectedFam;
+        updateMemberPortalVisibility();
+      }
+
+      updateLastSyncTimeDisplay(incomingTs || Date.now());
+      if (notifyUser && remoteData.lastModifiedBy !== CLIENT_SESSION_ID) {
+        showToast("🔄 புதிய ஆன்லைன் மாற்றம் நேரடியாகப் புதுப்பிக்கப்பட்டது!");
+      }
+    }
+
+    // Atomic PATCH/PUT push to Firebase Realtime Database so all Treasurers & Ward Collectors receive updates immediately
+    async function pushStateToCloud() {
+      const baseUrl = getCloudDbUrl();
+      if (!baseUrl) {
+        updateCloudBadge("local", "💾 உள்ளூர் சேமிப்பு (Cloud URL அமைக்கவும்)");
+        return;
+      }
+      isPushing = true;
+      updateCloudBadge("syncing", "☁️ நேரடியாக சேமிக்கிறது...");
+      try {
+        const res = await fetch(`${baseUrl}/fatima_parish_state.json`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(appState)
+        });
+        if (!res.ok) throw new Error("Cloud write failed: " + res.status);
+        offlineRetryQueue = false;
+        updateCloudBadge("online", "🟢 நேரடி ஒத்திசைவு செயலில் (Live Synced)");
+        updateLastSyncTimeDisplay(appState.updatedAt);
+      } catch (err) {
+        console.error("Cloud sync error:", err);
+        offlineRetryQueue = true;
+        updateCloudBadge("local", "⚠️ ஆஃப்லைன் - இணையம் வந்தவுடன் தானாக Sync ஆகும்");
+      } finally {
+        isPushing = false;
+      }
+    }
+
+    async function pullStateFromCloud(silent = false) {
+      const baseUrl = getCloudDbUrl();
+      if (!baseUrl) {
+        updateCloudBadge("local", "💾 உள்ளூர் சேமிப்பு (Cloud URL அமைக்கவும்)");
+        return;
+      }
+      if (offlineRetryQueue) {
+        await pushStateToCloud();
+        return;
+      }
+      if (!silent) updateCloudBadge("syncing", "🔄 ஆன்லைன் தரவு பெறுகிறது...");
+      try {
+        const res = await fetch(`${baseUrl}/fatima_parish_state.json?t=${Date.now()}`);
+        if (!res.ok) throw new Error("Cloud read failed: " + res.status);
+        const remoteData = await res.json();
+        if (remoteData && Array.isArray(remoteData.families)) {
+          applyIncomingCloudData(remoteData, !silent);
+          updateCloudBadge("online", "🟢 நேரடி ஒத்திசைவு செயலில் (Live Synced)");
+          if (!silent) showToast("✅ ஆன்லைன் தரவுகள் ஒத்திசைக்கப்பட்டன");
+        } else {
+          // Initialize database with default parish structure if completely empty
+          appState.updatedAt = Date.now();
+          appState.lastModifiedBy = CLIENT_SESSION_ID;
+          await pushStateToCloud();
+        }
+      } catch (err) {
+        console.error("Cloud pull error:", err);
+        updateCloudBadge("local", "⚠️ ஆஃப்லைன் நிலை (Local Mode)");
+      }
+    }
+
+    // Real-Time Server-Sent Events (SSE) Stream from Firebase RTDB REST API
+    // Any input saved by any Ward Collector or Treasurer broadcasts instantaneously to all open browsers!
+    function startRealtimeSyncStream() {
+      const baseUrl = getCloudDbUrl();
+      if (!baseUrl) return;
+
+      if (realtimeEventSource) {
+        try { realtimeEventSource.close(); } catch (e) {}
+        realtimeEventSource = null;
+      }
+
+      if (typeof window.EventSource !== "undefined") {
+        try {
+          const streamUrl = `${baseUrl}/fatima_parish_state.json`;
+          realtimeEventSource = new EventSource(streamUrl);
+
+          realtimeEventSource.addEventListener("put", (event) => {
+            try {
+              const payload = JSON.parse(event.data);
+              if (payload && payload.path === "/" && payload.data) {
+                applyIncomingCloudData(payload.data, true);
+                updateCloudBadge("online", "🟢 நேரடி ஒத்திசைவு செயலில் (Live Sync)");
+              } else if (payload && payload.path && payload.path !== "/") {
+                // Sub-path update received; fetch full consistent state
+                pullStateFromCloud(true);
+              }
+            } catch (e) {
+              console.error("SSE put parse error:", e);
+            }
+          });
+
+          realtimeEventSource.addEventListener("patch", () => {
+            pullStateFromCloud(true);
+          });
+
+          realtimeEventSource.onopen = () => {
+            updateCloudBadge("online", "🟢 நேரடி ஒத்திசைவு செயலில் (Live Sync)");
+            if (offlineRetryQueue) pushStateToCloud();
+          };
+
+          realtimeEventSource.onerror = () => {
+            // EventSource automatically attempts reconnection; show status if disconnected
+            updateCloudBadge("syncing", "🔄 மீண்டும் இணைக்கிறது (Reconnecting)...");
+          };
+        } catch (err) {
+          console.error("EventSource setup error:", err);
+        }
+      }
+
+      // Heartbeat safety poll every 12 seconds as backup for strict mobile networks/firewalls
+      if (fallbackPollTimer) clearInterval(fallbackPollTimer);
+      fallbackPollTimer = setInterval(() => {
+        if (!isPushing && document.visibilityState === "visible") {
+          pullStateFromCloud(true);
+        }
+      }, 12000);
+    }
+
+    // Sync immediately when device regains internet or user switches back to the browser tab
+    window.addEventListener("online", () => {
+      showToast("🌐 இணைய இணைப்பு கிடைத்தது — தரவுகள் ஒத்திசைக்கப்படுகின்றன...");
+      if (offlineRetryQueue) {
+        pushStateToCloud();
+      } else {
+        pullStateFromCloud(true);
+      }
+      startRealtimeSyncStream();
+    });
+
+    window.addEventListener("offline", () => {
+      updateCloudBadge("local", "⚠️ ஆஃப்லைன் - உள்ளூரில் சேமிக்கப்படும்");
+    });
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") {
+        pullStateFromCloud(true);
+      }
+    });
+
+    function saveState() {
+      appState.updatedAt = Date.now();
+      appState.lastModifiedBy = CLIENT_SESSION_ID;
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {}
+      pushStateToCloud();
+    }
+
+    // ==================== ANBIYAM LEADER PIN SECURITY ====================
+    function updateLeaderAuthUI() {
+      const icon = document.getElementById("lockStatusIcon");
+      const title = document.getElementById("lockStatusTitle");
+      const sub = document.getElementById("lockStatusSub");
+      const unlockBtn = document.getElementById("unlockLeaderBtn");
+      const lockBtn = document.getElementById("lockLeaderBtn");
+
+      if (!unlockedLeaderScope) {
+        icon.textContent = "🔒";
+        icon.className = "w-8 h-8 rounded-full bg-rose-100 text-rose-700 flex items-center justify-center font-bold";
+        title.textContent = "பார்வையாளர் நிலை (Read-Only Mode)";
+        sub.textContent = "அன்பியத் தரவுகளைத் திருத்த அன்பியத் தலைவர் அல்லது பொருளாளர் PIN உள்ளிடவும்.";
+        unlockBtn.classList.remove("hidden");
+        lockBtn.classList.add("hidden");
+      } else {
+        icon.textContent = "🔓";
+        icon.className = "w-8 h-8 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold";
+        title.textContent = unlockedLeaderScope === "TREASURER"
+          ? "பொருளாளர் அனுமதி செயலில் (Treasurer Unlocked - All Anbiyams)"
+          : `அன்பியத் தலைவர் அனுமதி: ${unlockedLeaderScope}`;
+        sub.textContent = "உள்ளீடு செய்யும் அனைத்துத் தரவுகளும் உடனடியாக ஆன்லைனில் ஒத்திசைக்கப்படும்.";
+        unlockBtn.classList.add("hidden");
+        lockBtn.classList.remove("hidden");
+      }
+    }
+
+    function hasPermissionForAnbiyam(anbiyamName) {
+      if (!unlockedLeaderScope) return false;
+      if (unlockedLeaderScope === "TREASURER") return true;
+      if (!anbiyamName) return true;
+      return unlockedLeaderScope === anbiyamName;
+    }
+
+    function requireLeaderAuth(callback, targetAnbiyam = "") {
+      if (unlockedLeaderScope) {
+        if (targetAnbiyam && !hasPermissionForAnbiyam(targetAnbiyam)) {
+          showToast(`மன்னிக்கவும்! நீங்கள் "${unlockedLeaderScope}" அன்பியத் தலைவராக மட்டுமே உள்நுழைந்துள்ளீர்கள்.`);
+          return;
+        }
+        callback();
+        return;
+      }
+      pendingAuthCallback = () => {
+        if (targetAnbiyam && !hasPermissionForAnbiyam(targetAnbiyam)) {
+          showToast(`மன்னிக்கவும்! "${targetAnbiyam}" தரவைத் திருத்த அந்த அன்பிய PIN தேவை.`);
+          return;
+        }
+        callback();
+      };
+      openPinUnlockModal(targetAnbiyam);
+    }
+
+    function openPinUnlockModal(preselectAnbiyam = "") {
+      const sel = document.getElementById("pinAnbiyamSelect");
+      if (sel) {
+        sel.innerHTML = `<option value="TREASURER">பொருளாளர் (Parish Treasurer - All Anbiyams)</option>` +
+          appState.anbiyams.map(a => `<option value="${a}">${a}</option>`).join("");
+        if (preselectAnbiyam && appState.anbiyams.includes(preselectAnbiyam)) {
+          sel.value = preselectAnbiyam;
+        }
+      }
+      const input = document.getElementById("pinCodeInput");
+      if (input) input.value = "";
+      document.getElementById("pinUnlockModal")?.classList.remove("hidden");
+      setTimeout(() => input?.focus(), 50);
+    }
+
+    function closePinUnlockModal() {
+      document.getElementById("pinUnlockModal")?.classList.add("hidden");
+      pendingAuthCallback = null;
+    }
+
+    function verifyLeaderPin() {
+      const scope = document.getElementById("pinAnbiyamSelect")?.value || "";
+      const enteredPin = document.getElementById("pinCodeInput")?.value.trim() || "";
+      const expectedPin = appState.leaderPins?.[scope] || (scope === "TREASURER" ? "9999" : "1111");
+
+      if (enteredPin !== expectedPin) {
+        showToast("❌ தவறான PIN எண்! சரியான அன்பியத் தலைவர் PIN உள்ளிடவும்.");
+        return;
+      }
+
+      unlockedLeaderScope = scope;
+      updateLeaderAuthUI();
+      const cb = pendingAuthCallback;
+      closePinUnlockModal();
+      showToast("✅ அன்பியத் தலைவர் சரிபார்ப்பு வெற்றி!");
+      if (typeof cb === "function") cb();
+    }
+
+    function lockLeaderSession() {
+      unlockedLeaderScope = null;
+      updateLeaderAuthUI();
+      showToast("🔒 கணக்கு பாதுகாப்பாகப் பூட்டப்பட்டது (Locked)");
+    }
+
+    function openCloudConfigModal() {
+      const urlInput = document.getElementById("firebaseDbUrlInput");
+      if (urlInput) urlInput.value = getCloudDbUrl();
+
+      const listEl = document.getElementById("pinSettingsList");
+      if (listEl) {
+        const scopes = ["TREASURER", ...appState.anbiyams];
+        listEl.innerHTML = scopes.map((sc, i) => {
+          const label = sc === "TREASURER" ? "பொருளாளர் (Treasurer Master PIN)" : sc;
+          const val = appState.leaderPins?.[sc] || (sc === "TREASURER" ? "9999" : `${i}111`.slice(0, 4));
+          return `
+            <div class="flex items-center justify-between gap-2 bg-white px-3 py-2 rounded-lg border border-stone-200 text-xs">
+              <span class="font-medium text-navy-900 truncate">${label}</span>
+              <input type="text" data-pin-scope="${sc}" value="${val}" maxlength="8"
+                class="w-24 rounded-md border border-stone-300 px-2 py-1 text-center font-bold text-navy-900" />
+            </div>
+          `;
+        }).join("");
+      }
+      document.getElementById("cloudConfigModal")?.classList.remove("hidden");
+    }
+
+    function closeCloudConfigModal() {
+      document.getElementById("cloudConfigModal")?.classList.add("hidden");
+    }
+
+    function saveFirebaseDbUrl() {
+      const val = document.getElementById("firebaseDbUrlInput")?.value.trim().replace(/\/+$/, "") || DEFAULT_FIREBASE_RTDB_URL;
+      localStorage.setItem(CLOUD_URL_KEY, val);
+      pullStateFromCloud(false);
+      startRealtimeSyncStream();
+    }
+
+    function forcePullFromCloud() {
+      pullStateFromCloud(false);
+    }
+
+    function saveUpdatedPins() {
+      if (unlockedLeaderScope !== "TREASURER") {
+        showToast("PIN எண்களை மாற்ற முதலில் பொருளாளர் (Treasurer PIN) மூலம் உள்நுழையவும்.");
+        return;
+      }
+      document.querySelectorAll("[data-pin-scope]").forEach(inp => {
+        const sc = inp.getAttribute("data-pin-scope");
+        const v = inp.value.trim();
+        if (sc && v) appState.leaderPins[sc] = v;
+      });
+      saveState();
+      closeCloudConfigModal();
+      showToast("🔐 அன்பியத் தலைவர்களுக்கான புதிய PIN எண்கள் ஆன்லைனில் சேமிக்கப்பட்டன");
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toastBanner");
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.add("hidden"), 3200);
+    }
+
+    function switchTab(tabName) {
+      ["member", "treasurer", "collector"].forEach(name => {
+        const sec = document.getElementById(`view-${name}`);
+        const btn = document.getElementById(`tab-btn-${name}`);
+        if (sec) sec.classList.toggle("hidden", name !== tabName);
+        if (btn) {
+          btn.className = name === tabName
+            ? "px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-gold-500 text-navy-950 shadow-sm transition"
+            : "px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white/10 text-white hover:bg-white/20 transition";
+        }
+      });
+      if (tabName === "treasurer") renderTreasurerView();
+      if (tabName === "collector") onCollectorAnbiyamChange();
+    }
+
+    function populateAnbiyamSelectors() {
+      const memberSel = document.getElementById("memberAnbiyamFilter");
+      const collectorSel = document.getElementById("collectorAnbiyamSelect");
+      if (memberSel) {
+        const prev = memberSel.value;
+        memberSel.innerHTML = `<option value="">-- அனைத்து அன்பியங்கள் / Select Anbiyam --</option>` +
+          appState.anbiyams.map(a => `<option value="${a}">${a}</option>`).join("");
+        memberSel.value = appState.anbiyams.includes(prev) ? prev : "";
+      }
+      if (collectorSel) {
+        const prevC = collectorSel.value;
+        collectorSel.innerHTML = appState.anbiyams.map(a => `<option value="${a}">${a}</option>`).join("");
+        if (prevC && appState.anbiyams.includes(prevC)) collectorSel.value = prevC;
+      }
+    }
+
+    function onMemberAnbiyamChange() {
+      selectedFamilyId = "";
+      populateMemberFamilyDropdown();
+      updateMemberPortalVisibility();
+    }
+
+    function populateMemberFamilyDropdown() {
+      const anbiyam = document.getElementById("memberAnbiyamFilter")?.value || "";
+      const famSel = document.getElementById("memberFamilySelect");
+      if (!famSel) return;
+      const filtered = anbiyam
+        ? appState.families.filter(f => f.anbiyam === anbiyam)
+        : appState.families;
+      famSel.innerHTML = `<option value="">-- குடும்பம் / உறுப்பினரைத் தேர்ந்தெடுக்கவும் --</option>` +
+        filtered.map(f => {
+          const memberNames = (f.members || []).map(m => m.name).join(", ");
+          const label = memberNames ? `${f.headName} [${memberNames}]` : `${f.headName} (${f.id})`;
+          return `<option value="${f.id}">${label}</option>`;
+        }).join("");
+      famSel.value = filtered.some(f => f.id === selectedFamilyId) ? selectedFamilyId : "";
+    }
+
+    function onMemberFamilyChange() {
+      selectedFamilyId = document.getElementById("memberFamilySelect")?.value || "";
+      updateMemberPortalVisibility();
+    }
+
+    function toggleMemberTopAddBox(type) {
+      const box = document.getElementById(`memberTopAddBox-${type}`);
+      if (box) box.classList.toggle("hidden");
+    }
+
+    function addMemberTopItem(type) {
+      if (type === "anbiyam") {
+        requireLeaderAuth(() => {
+          const inputEl = document.getElementById("memberTopInput-anbiyam");
+          const val = inputEl?.value.trim();
+          if (!val) {
+            showToast("புதிய அன்பியத்தின் பெயரை உள்ளிடவும்");
+            return;
+          }
+          if (!appState.anbiyams.includes(val)) {
+            appState.anbiyams.push(val);
+            if (!appState.leaderPins[val]) {
+              appState.leaderPins[val] = String(Math.floor(1000 + Math.random() * 8999));
+            }
+          }
+          inputEl.value = "";
+          document.getElementById("memberTopAddBox-anbiyam")?.classList.add("hidden");
+          saveState();
+          populateAnbiyamSelectors();
+          const memAnbSel = document.getElementById("memberAnbiyamFilter");
+          if (memAnbSel) memAnbSel.value = val;
+          onMemberAnbiyamChange();
+          renderQuickContributeDropdowns();
+          showToast(`"${val}" அன்பியம் ஆன்லைனில் சேர்க்கப்பட்டது (PIN: ${appState.leaderPins[val]})`);
+        });
+      } else if (type === "member") {
+        const selectedAnb = document.getElementById("memberAnbiyamFilter")?.value || appState.anbiyams[0];
+        requireLeaderAuth(() => {
+          const nameEl = document.getElementById("memberTopInput-familyName");
+          const mobileEl = document.getElementById("memberTopInput-mobile");
+          const addressEl = document.getElementById("memberTopInput-address");
+          const headName = nameEl?.value.trim();
+          if (!headName) {
+            showToast("குடும்பத் தலைவர் / உறுப்பினர் பெயரை உள்ளிடவும்");
+            return;
+          }
+          const newId = `FAM-${Math.floor(400 + Math.random() * 599)}`;
+          appState.families.push({
+            id: newId,
+            anbiyam: selectedAnb,
+            headName,
+            mobile: mobileEl?.value.trim() || "",
+            address: addressEl?.value.trim() || "",
+            annualDue: 1200,
+            paidAmount: 0,
+            members: [{ name: headName, relation: "குடும்பத் தலைவர்", age: "" }],
+            receipts: []
+          });
+          nameEl.value = "";
+          if (mobileEl) mobileEl.value = "";
+          if (addressEl) addressEl.value = "";
+          document.getElementById("memberTopAddBox-member")?.classList.add("hidden");
+          selectedFamilyId = newId;
+          saveState();
+          populateMemberFamilyDropdown();
+          renderQuickContributeDropdowns();
+          updateMemberPortalVisibility();
+          renderTreasurerView();
+          showToast(`"${headName}" குடும்பம் ஆன்லைனில் சேர்க்கப்பட்டது`);
+        }, selectedAnb);
+      }
+    }
+
+    function removeMemberTopItem(type) {
+      if (type === "anbiyam") {
+        const sel = document.getElementById("memberAnbiyamFilter");
+        const val = sel?.value;
+        if (!val) {
+          showToast("நீக்க வேண்டிய அன்பியத்தைத் தேர்ந்தெடுக்கவும்");
+          return;
+        }
+        requireLeaderAuth(() => {
+          if (appState.anbiyams.length <= 1) {
+            showToast("குறைந்தது ஒரு அன்பியம் இருக்க வேண்டும்");
+            return;
+          }
+          appState.anbiyams = appState.anbiyams.filter(a => a !== val);
+          if (sel) sel.value = "";
+          selectedFamilyId = "";
+          saveState();
+          populateAnbiyamSelectors();
+          populateMemberFamilyDropdown();
+          renderQuickContributeDropdowns();
+          updateMemberPortalVisibility();
+          showToast(`"${val}" அன்பியம் நீக்கப்பட்டது`);
+        }, val);
+      } else if (type === "member") {
+        const famId = document.getElementById("memberFamilySelect")?.value;
+        if (!famId) {
+          showToast("நீக்க வேண்டிய குடும்பம் / உறுப்பினரைத் தேர்ந்தெடுக்கவும்");
+          return;
+        }
+        const target = appState.families.find(f => f.id === famId);
+        requireLeaderAuth(() => {
+          appState.families = appState.families.filter(f => f.id !== famId);
+          if (selectedFamilyId === famId) selectedFamilyId = "";
+          saveState();
+          populateMemberFamilyDropdown();
+          renderQuickContributeDropdowns();
+          updateMemberPortalVisibility();
+          renderTreasurerView();
+          showToast(`"${target?.headName || famId}" பட்டியலிலிருந்து நீக்கப்பட்டது`);
+        }, target?.anbiyam || "");
+      }
+    }
+
+    function toggleQuickAddBox(type) {
+      const box = document.getElementById(`addBox-${type}`);
+      if (box) box.classList.toggle("hidden");
+    }
+
+    function renderQuickContributeDropdowns() {
+      const qcAnbiyam = document.getElementById("qcAnbiyamSelect");
+      const qcFamily = document.getElementById("qcFamilySelect");
+      const qcSandha = document.getElementById("qcSandhaSelect");
+      const qcVari = document.getElementById("qcVariSelect");
+      const qcDonation = document.getElementById("qcDonationSelect");
+
+      const activeFam = appState.families.find(f => f.id === selectedFamilyId);
+      const targetAnb = activeFam?.anbiyam || document.getElementById("memberAnbiyamFilter")?.value || appState.anbiyams[0] || "";
+
+      if (qcAnbiyam) {
+        qcAnbiyam.innerHTML = appState.anbiyams.map(a => `<option value="${a}">${a}</option>`).join("");
+        if (targetAnb && appState.anbiyams.includes(targetAnb)) {
+          qcAnbiyam.value = targetAnb;
+        }
+      }
+
+      if (qcFamily) {
+        const currentAnb = qcAnbiyam?.value || targetAnb;
+        const famList = currentAnb
+          ? appState.families.filter(f => f.anbiyam === currentAnb)
+          : appState.families;
+        qcFamily.innerHTML = famList.map(f => `<option value="${f.id}">${f.headName} (${f.id})</option>`).join("");
+        if (selectedFamilyId && famList.some(f => f.id === selectedFamilyId)) {
+          qcFamily.value = selectedFamilyId;
+        }
+        const chosenFam = appState.families.find(f => f.id === qcFamily.value);
+        const countEl = document.getElementById("qcSelectedFamilyMembersCount");
+        if (countEl) countEl.textContent = `உறுப்பினர்கள்: ${(chosenFam?.members || []).length}`;
+      }
+
+      if (qcSandha) {
+        const prev = qcSandha.value;
+        qcSandha.innerHTML = `<option value="">-- சந்தா தேர்வு (Select Subscription) --</option>` +
+          appState.sandhaOptions.map(s => `<option value="சந்தா: ${s}">${s}</option>`).join("");
+        qcSandha.value = prev;
+      }
+
+      if (qcVari) {
+        const prev = qcVari.value;
+        qcVari.innerHTML = `<option value="">-- வரி தேர்வு (Select Tax) --</option>` +
+          appState.variOptions.map(v => `<option value="வரி: ${v}">${v}</option>`).join("");
+        qcVari.value = prev;
+      }
+
+      if (qcDonation) {
+        const prev = qcDonation.value;
+        qcDonation.innerHTML = `<option value="">-- நன்கொடை தேர்வு (Select Donation) --</option>` +
+          appState.donationOptions.map(d => `<option value="நன்கொடை: ${d}">${d}</option>`).join("");
+        qcDonation.value = prev;
+      }
+    }
+
+    function onQuickAnbiyamChange() {
+      const selectedAnb = document.getElementById("qcAnbiyamSelect")?.value || "";
+      const qcFamily = document.getElementById("qcFamilySelect");
+      if (!qcFamily) return;
+      const famList = appState.families.filter(f => f.anbiyam === selectedAnb);
+      qcFamily.innerHTML = famList.map(f => `<option value="${f.id}">${f.headName} (${f.id})</option>`).join("");
+      onQuickFamilyChange();
+    }
+
+    function onQuickFamilyChange() {
+      const famId = document.getElementById("qcFamilySelect")?.value || "";
+      const fam = appState.families.find(f => f.id === famId);
+      const countEl = document.getElementById("qcSelectedFamilyMembersCount");
+      if (countEl) countEl.textContent = `உறுப்பினர்கள்: ${(fam?.members || []).length}`;
+      if (fam && fam.id !== selectedFamilyId) {
+        selectedFamilyId = fam.id;
+        const memSel = document.getElementById("memberFamilySelect");
+        if (memSel) memSel.value = fam.id;
+        updateMemberPortalVisibility();
+      }
+    }
+
+    function onQuickCategorySelect(type) {
+      const ids = { sandha: "qcSandhaSelect", vari: "qcVariSelect", donation: "qcDonationSelect" };
+      const chosenVal = document.getElementById(ids[type])?.value || "";
+      if (chosenVal) {
+        lastSelectedQuickCategory = chosenVal;
+        Object.entries(ids).forEach(([k, elId]) => {
+          if (k !== type) {
+            const el = document.getElementById(elId);
+            if (el) el.value = "";
+          }
+        });
+      }
+    }
+
+    function addQuickDropdownItem(type) {
+      const targetAnb = type === "family" ? (document.getElementById("qcAnbiyamSelect")?.value || appState.anbiyams[0]) : "";
+      requireLeaderAuth(() => {
+        const inputEl = document.getElementById(`addInput-${type}`);
+        const val = inputEl?.value.trim();
+        if (!val) {
+          showToast("பெயரை உள்ளிடவும் (Please enter a value)");
+          return;
+        }
+        if (type === "anbiyam") {
+          if (!appState.anbiyams.includes(val)) {
+            appState.anbiyams.push(val);
+            if (!appState.leaderPins[val]) appState.leaderPins[val] = String(Math.floor(1000 + Math.random() * 8999));
+          }
+          populateAnbiyamSelectors();
+        } else if (type === "family") {
+          const mobile = document.getElementById("addInput-familyMobile")?.value.trim() || "";
+          const address = document.getElementById("addInput-familyAddress")?.value.trim() || "";
+          const newId = `FAM-${Math.floor(400 + Math.random() * 599)}`;
+          appState.families.push({
+            id: newId,
+            anbiyam: targetAnb,
+            headName: val,
+            mobile,
+            address,
+            annualDue: 1200,
+            paidAmount: 0,
+            members: [{ name: val, relation: "குடும்பத் தலைவர்", age: "" }],
+            receipts: []
+          });
+          selectedFamilyId = newId;
+          if (document.getElementById("addInput-familyMobile")) document.getElementById("addInput-familyMobile").value = "";
+          if (document.getElementById("addInput-familyAddress")) document.getElementById("addInput-familyAddress").value = "";
+        } else if (type === "sandha") {
+          if (!appState.sandhaOptions.includes(val)) appState.sandhaOptions.push(val);
+        } else if (type === "vari") {
+          if (!appState.variOptions.includes(val)) appState.variOptions.push(val);
+        } else if (type === "donation") {
+          if (!appState.donationOptions.includes(val)) appState.donationOptions.push(val);
+        }
+        inputEl.value = "";
+        document.getElementById(`addBox-${type}`)?.classList.add("hidden");
+        saveState();
+        populateMemberFamilyDropdown();
+        renderQuickContributeDropdowns();
+        updateMemberPortalVisibility();
+        renderTreasurerView();
+        showToast(`"${val}" வெற்றிகரமாக ஆன்லைனில் சேர்க்கப்பட்டது`);
+      }, targetAnb);
+    }
+
+    function removeQuickDropdownItem(type) {
+      const targetAnb = type === "anbiyam"
+        ? (document.getElementById("qcAnbiyamSelect")?.value || "")
+        : (type === "family" ? (document.getElementById("qcAnbiyamSelect")?.value || "") : "");
+      requireLeaderAuth(() => {
+        if (type === "anbiyam") {
+          const sel = document.getElementById("qcAnbiyamSelect");
+          const val = sel?.value;
+          if (!val || appState.anbiyams.length <= 1) {
+            showToast("குறைந்தது ஒரு அன்பியம் இருக்க வேண்டும்");
+            return;
+          }
+          appState.anbiyams = appState.anbiyams.filter(a => a !== val);
+          populateAnbiyamSelectors();
+        } else if (type === "family") {
+          const famId = document.getElementById("qcFamilySelect")?.value;
+          if (!famId) return;
+          appState.families = appState.families.filter(f => f.id !== famId);
+          if (selectedFamilyId === famId) selectedFamilyId = "";
+        } else if (type === "sandha") {
+          const raw = document.getElementById("qcSandhaSelect")?.value.replace(/^சந்தா:\s*/, "");
+          if (!raw) { showToast("நீக்க வேண்டிய சந்தாவைத் தேர்வு செய்க"); return; }
+          appState.sandhaOptions = appState.sandhaOptions.filter(s => s !== raw);
+        } else if (type === "vari") {
+          const raw = document.getElementById("qcVariSelect")?.value.replace(/^வரி:\s*/, "");
+          if (!raw) { showToast("நீக்க வேண்டிய வரியைத் தேர்வு செய்க"); return; }
+          appState.variOptions = appState.variOptions.filter(v => v !== raw);
+        } else if (type === "donation") {
+          const raw = document.getElementById("qcDonationSelect")?.value.replace(/^நன்கொடை:\s*/, "");
+          if (!raw) { showToast("நீக்க வேண்டிய நன்கொடையைத் தேர்வு செய்க"); return; }
+          appState.donationOptions = appState.donationOptions.filter(d => d !== raw);
+        }
+        saveState();
+        populateMemberFamilyDropdown();
+        renderQuickContributeDropdowns();
+        updateMemberPortalVisibility();
+        renderTreasurerView();
+        showToast("தேர்ந்தெடுக்கப்பட்ட இனம் நீக்கப்பட்டது (Removed)");
+      }, targetAnb);
+    }
+
+    function updateMemberPortalVisibility() {
+      const promptEl = document.getElementById("memberSelectPrompt");
+      const detailsEl = document.getElementById("memberFamilyDetailsContainer");
+      const actionsEl = document.getElementById("memberSelectedActions");
+      const family = appState.families.find(f => f.id === selectedFamilyId);
+
+      if (!family) {
+        promptEl?.classList.remove("hidden");
+        detailsEl?.classList.add("hidden");
+        actionsEl?.classList.add("hidden");
+        return;
+      }
+
+      promptEl?.classList.add("hidden");
+      detailsEl?.classList.remove("hidden");
+      actionsEl?.classList.remove("hidden");
+
+      const pending = Math.max(0, family.annualDue - family.paidAmount);
+      document.getElementById("memberCardAnbiyam").textContent = family.anbiyam;
+      document.getElementById("memberCardName").textContent = family.headName;
+      document.getElementById("memberCardId").textContent = `குடும்ப எண் (Family ID): ${family.id}`;
+      document.getElementById("memberCardMobile").textContent = family.mobile || "பதிவு செய்யப்படவில்லை";
+      document.getElementById("memberCardAddress").textContent = family.address || "பதிவு செய்யப்படவில்லை";
+      document.getElementById("memberPendingAmount").textContent = `₹${pending.toLocaleString("en-IN")}`;
+      document.getElementById("memberAnnualTarget").textContent = `₹${family.annualDue.toLocaleString("en-IN")}`;
+      document.getElementById("memberPaidAmount").textContent = `₹${family.paidAmount.toLocaleString("en-IN")}`;
+      document.getElementById("memberDueStatusText").textContent = pending === 0
+        ? "ஆண்டு சந்தா முழுமையாக செலுத்தப்பட்டுள்ளது (Fully Paid)"
+        : `செலுத்த வேண்டிய மீதித் தொகை: ₹${pending.toLocaleString("en-IN")}`;
+
+      const rosterEl = document.getElementById("memberFamilyRosterList");
+      if (rosterEl) {
+        const members = family.members || [];
+        rosterEl.innerHTML = members.length
+          ? members.map(m => `
+              <div class="flex items-center justify-between bg-ivory px-3 py-2 rounded-xl border border-stone-200/80 text-xs">
+                <div>
+                  <p class="font-bold text-navy-900">${m.name}</p>
+                  <p class="text-stone-500">${m.relation || "உறுப்பினர்"}${m.age ? ` • வயது ${m.age}` : ""}</p>
+                </div>
+              </div>
+            `).join("")
+          : `<p class="text-xs text-stone-500">உறுப்பினர்கள் விவரம் சேர்க்கப்படவில்லை.</p>`;
+      }
+
+      const receiptBody = document.getElementById("memberReceiptTableBody");
+      if (receiptBody) {
+        const receipts = family.receipts || [];
+        receiptBody.innerHTML = receipts.length
+          ? receipts.map(r => `
+              <tr>
+                <td class="py-2.5 pr-3 font-semibold text-navy-900">${r.receiptNo}</td>
+                <td class="py-2.5 pr-3 text-stone-600">${r.date}</td>
+                <td class="py-2.5 pr-3 text-stone-700">${r.category} <span class="text-[11px] text-stone-400">(${r.mode})</span></td>
+                <td class="py-2.5 pr-3 font-bold text-emerald-700">₹${Number(r.amount).toLocaleString("en-IN")}</td>
+                <td class="py-2.5 text-right">
+                  <button type="button" onclick="printSingleReceipt('${family.id}', '${r.receiptNo}')"
+                    class="px-2.5 py-1 rounded-lg bg-navy-900 text-white text-xs font-semibold hover:bg-navy-800">
+                    🖨️ ரசீது
+                  </button>
+                </td>
+              </tr>
+            `).join("")
+          : `<tr><td colspan="5" class="py-6 text-center text-xs text-stone-400">இதுவரை ரசீதுகள் எதுவும் இல்லை (No receipts yet)</td></tr>`;
+      }
+
+      renderQuickContributeDropdowns();
+    }
+
+    function buildFamilyDetailHtml(family, isCollector) {
+      const pending = Math.max(0, family.annualDue - family.paidAmount);
+      const membersHtml = (family.members || []).map(m => `
+        <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-ivory border border-stone-200 text-xs text-navy-900">
+          <strong>${m.name}</strong> (${m.relation || "உறுப்பினர்"}${m.age ? `, ${m.age}` : ""})
+        </span>
+      `).join(" ") || `<span class="text-xs text-stone-400">உறுப்பினர்கள் இல்லை</span>`;
+
+      const receiptsHtml = (family.receipts || []).map(r => `
+        <div class="flex items-center justify-between text-xs py-1.5 border-b border-stone-100 last:border-0">
+          <span><strong>${r.receiptNo}</strong> • ${r.date} • ${r.category} (${r.mode})</span>
+          <span class="font-bold text-emerald-700">₹${Number(r.amount).toLocaleString("en-IN")}</span>
+        </div>
+      `).join("") || `<p class="text-xs text-stone-400">பங்களிப்பு பதிவுகள் இல்லை</p>`;
+
+      return `
+        <div class="bg-white rounded-2xl border border-stone-200 p-5 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-start justify-between gap-3 border-b border-stone-100 pb-3">
+            <div>
+              <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-gold-500/15 text-navy-900 mb-1">${family.anbiyam}</span>
+              <h3 class="text-lg font-bold text-navy-900">${family.headName} <span class="text-xs font-normal text-stone-500">(${family.id})</span></h3>
+              <p class="text-xs text-stone-600 mt-0.5">📞 ${family.mobile || "-"} &nbsp;|&nbsp; 📍 ${family.address || "-"}</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" onclick="openEditFamilyModal('${family.id}')"
+                class="px-3 py-1.5 rounded-xl border border-stone-300 text-xs font-semibold text-navy-900 hover:bg-stone-50">
+                ✏️ விவரம் திருத்து
+              </button>
+              ${isCollector && pending > 0 ? `
+                <button type="button" onclick="collectorRecordCash('${family.id}')"
+                  class="px-3.5 py-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold shadow-sm">
+                  💵 ரொக்கம் வசூல் செய் (₹${pending})
+                </button>
+              ` : ""}
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-3 text-center">
+            <div class="bg-ivory p-3 rounded-xl border border-stone-200/70">
+              <p class="text-[11px] text-stone-500">ஆண்டு சந்தா</p>
+              <p class="text-sm sm:text-base font-bold text-navy-900">₹${family.annualDue.toLocaleString("en-IN")}</p>
+            </div>
+            <div class="bg-ivory p-3 rounded-xl border border-stone-200/70">
+              <p class="text-[11px] text-stone-500">செலுத்தியது</p>
+              <p class="text-sm sm:text-base font-bold text-emerald-700">₹${family.paidAmount.toLocaleString("en-IN")}</p>
+            </div>
+            <div class="bg-ivory p-3 rounded-xl border border-stone-200/70">
+              <p class="text-[11px] text-stone-500">நிலுவை</p>
+              <p class="text-sm sm:text-base font-bold ${pending > 0 ? "text-rose-600" : "text-emerald-700"}">₹${pending.toLocaleString("en-IN")}</p>
+            </div>
+          </div>
+
+          <div>
+            <p class="text-xs font-bold text-navy-900 mb-1.5">குடும்ப உறுப்பினர்கள் (${(family.members || []).length})</p>
+            <div class="flex flex-wrap gap-1.5">${membersHtml}</div>
+          </div>
+
+          <div>
+            <p class="text-xs font-bold text-navy-900 mb-1.5">ரசீது / நிதி விவரங்கள்</p>
+            <div class="bg-ivory/70 rounded-xl p-3 border border-stone-200/70">${receiptsHtml}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    // ==================== EDIT FAMILY MODAL LOGIC ====================
+    function openEditFamilyModal(famId) {
+      const targetId = famId || selectedFamilyId;
+      const family = appState.families.find(f => f.id === targetId);
+      if (!family) {
+        showToast("முதலில் குடும்பத்தைத் தேர்ந்தெடுக்கவும்");
+        return;
+      }
+      requireLeaderAuth(() => {
+        editingFamilyId = family.id;
+        document.getElementById("editModalFamilyTitle").textContent = `${family.anbiyam} • ${family.id}`;
+        document.getElementById("editFamilyHeadInput").value = family.headName || "";
+        document.getElementById("editFamilyMobileInput").value = family.mobile || "";
+        document.getElementById("editFamilyAddressInput").value = family.address || "";
+        modalMembersDraft = JSON.parse(JSON.stringify(family.members || []));
+        renderModalMembersList();
+        document.getElementById("editFamilyModal")?.classList.remove("hidden");
+      }, family.anbiyam);
+    }
+
+    function closeEditFamilyModal() {
+      document.getElementById("editFamilyModal")?.classList.add("hidden");
+      editingFamilyId = "";
+    }
+
+    function renderModalMembersList() {
+      const container = document.getElementById("editMembersListContainer");
+      if (!container) return;
+      container.innerHTML = modalMembersDraft.length
+        ? modalMembersDraft.map((m, idx) => `
+            <div class="flex items-center justify-between gap-2 bg-ivory px-3 py-2 rounded-xl border border-stone-200 text-xs">
+              <div>
+                <p class="font-bold text-navy-900">${m.name}</p>
+                <p class="text-stone-500">${m.relation || "உறுப்பினர்"}${m.age ? ` • வயது ${m.age}` : ""}</p>
+              </div>
+              <button type="button" onclick="removeMemberInModal(${idx})" class="px-2 py-1 rounded-md bg-rose-100 text-rose-700 font-semibold hover:bg-rose-200">
+                நீக்கு
+              </button>
+            </div>
+          `).join("")
+        : `<p class="text-xs text-stone-400">உறுப்பினர்கள் இல்லை. கீழே சேர்க்கவும்.</p>`;
+    }
+
+    function addMemberInModal() {
+      const nameEl = document.getElementById("newMemberNameInput");
+      const relEl = document.getElementById("newMemberRelationInput");
+      const ageEl = document.getElementById("newMemberAgeInput");
+      const name = nameEl?.value.trim();
+      if (!name) {
+        showToast("உறுப்பினர் பெயரை உள்ளிடவும்");
+        return;
+      }
+      modalMembersDraft.push({
+        name,
+        relation: relEl?.value.trim() || "உறுப்பினர்",
+        age: ageEl?.value.trim() || ""
+      });
+      nameEl.value = "";
+      relEl.value = "";
+      ageEl.value = "";
+      renderModalMembersList();
+    }
+
+    function removeMemberInModal(idx) {
+      modalMembersDraft.splice(idx, 1);
+      renderModalMembersList();
+    }
+
+    function saveFamilyDetails() {
+      const family = appState.families.find(f => f.id === editingFamilyId);
+      if (!family) return;
+      requireLeaderAuth(() => {
+        const newHead = document.getElementById("editFamilyHeadInput")?.value.trim();
+        if (newHead) family.headName = newHead;
+        family.mobile = document.getElementById("editFamilyMobileInput")?.value.trim() || "";
+        family.address = document.getElementById("editFamilyAddressInput")?.value.trim() || "";
+        family.members = modalMembersDraft;
+
+        saveState();
+        refreshAllViews(family.id);
+        closeEditFamilyModal();
+        showToast("குடும்ப விவரங்கள் ஆன்லைனில் சேமிக்கப்பட்டன");
+      }, family.anbiyam);
+    }
+
+    function recordMemberContribution(mode) {
+      const activeFamId = document.getElementById("qcFamilySelect")?.value || selectedFamilyId;
+      const family = appState.families.find(f => f.id === activeFamId);
+      if (!family) return;
+      requireLeaderAuth(() => {
+        const amt = Number(document.getElementById("quickAmountInput").value);
+        const category =
+          document.getElementById("qcSandhaSelect")?.value ||
+          document.getElementById("qcVariSelect")?.value ||
+          document.getElementById("qcDonationSelect")?.value ||
+          lastSelectedQuickCategory ||
+          "சந்தா (Subscription)";
+        if (!amt || amt <= 0) {
+          showToast("சரியான தொகையை உள்ளிடவும் (Please enter a valid amount)");
+          return;
+        }
+
+        const receiptNo = `FP-2026-${String(Math.floor(100 + Math.random() * 900))}`;
+        const today = new Date().toISOString().slice(0, 10);
+        family.paidAmount += amt;
+        family.receipts.unshift({ receiptNo, date: today, category, amount: amt, mode });
+        document.getElementById("quickAmountInput").value = "";
+        saveState();
+        refreshAllViews(family.id);
+        showToast(`₹${amt} பங்களிப்பு ஆன்லைனில் பதிவு செய்யப்பட்டது (${receiptNo})`);
+      }, family.anbiyam);
+    }
+
+    // ==================== TREASURER VIEW ====================
+    function renderTreasurerView() {
+      const totalCollected = appState.families.reduce((s, f) => s + f.paidAmount, 0);
+      const totalPending = appState.families.reduce((s, f) => s + Math.max(0, f.annualDue - f.paidAmount), 0);
+      document.getElementById("treasurerTotalCollected").textContent = `₹${totalCollected.toLocaleString("en-IN")}`;
+      document.getElementById("treasurerTotalPending").textContent = `₹${totalPending.toLocaleString("en-IN")}`;
+      document.getElementById("treasurerTotalFamilies").textContent = appState.families.length;
+
+      const sel = document.getElementById("treasurerFamilySelect");
+      if (sel) {
+        const prev = sel.value;
+        sel.innerHTML = `<option value="">-- குடும்பத்தைத் தேர்ந்தெடுக்கவும் (Select a Family) --</option>` +
+          appState.families.map(f => `<option value="${f.id}">${f.headName} - ${f.anbiyam} (${f.id})</option>`).join("");
+        sel.value = appState.families.some(f => f.id === prev) ? prev : "";
+      }
+      renderTreasurerSelectedFamily();
+    }
+
+    function renderTreasurerSelectedFamily() {
+      const famId = document.getElementById("treasurerFamilySelect")?.value || "";
+      const placeholder = document.getElementById("treasurerFamilyPlaceholder");
+      const detailCard = document.getElementById("treasurerFamilyDetailCard");
+      const family = appState.families.find(f => f.id === famId);
+      if (!family) {
+        placeholder?.classList.remove("hidden");
+        detailCard?.classList.add("hidden");
+        return;
+      }
+      placeholder?.classList.add("hidden");
+      detailCard?.classList.remove("hidden");
+      detailCard.innerHTML = buildFamilyDetailHtml(family, false);
+    }
+
+    // ==================== COLLECTOR VIEW ====================
+    function onCollectorAnbiyamChange(preserveFamId) {
+      const selectedAnbiyam = document.getElementById("collectorAnbiyamSelect")?.value || appState.anbiyams[0];
+      const list = appState.families.filter(f => f.anbiyam === selectedAnbiyam);
+      const famSel = document.getElementById("collectorFamilySelect");
+      if (famSel) {
+        const prev = preserveFamId || famSel.value || "";
+        famSel.innerHTML = `<option value="">-- குடும்பத்தைத் தேர்ந்தெடுக்கவும் (Select a Family) --</option>` +
+          list.map(f => `<option value="${f.id}">${f.headName} (${f.id})</option>`).join("");
+        famSel.value = list.some(f => f.id === prev) ? prev : "";
+      }
+      renderCollectorSelectedFamily();
+    }
+
+    function renderCollectorSelectedFamily() {
+      const famId = document.getElementById("collectorFamilySelect")?.value || "";
+      const placeholder = document.getElementById("collectorFamilyPlaceholder");
+      const card = document.getElementById("collectorSelectedFamilyCard");
+      const family = appState.families.find(f => f.id === famId);
+      if (!family) {
+        placeholder?.classList.remove("hidden");
+        card?.classList.add("hidden");
+        return;
+      }
+      placeholder?.classList.add("hidden");
+      card?.classList.remove("hidden");
+      card.innerHTML = buildFamilyDetailHtml(family, true);
+    }
+
+    function collectorRecordCash(famId) {
+      const family = appState.families.find(f => f.id === famId);
+      if (!family) return;
+      requireLeaderAuth(() => {
+        const pending = Math.max(0, family.annualDue - family.paidAmount);
+        if (pending <= 0) return;
+        family.paidAmount += pending;
+        family.receipts.unshift({
+          receiptNo: `FP-2026-${String(Math.floor(100 + Math.random() * 900))}`,
+          date: new Date().toISOString().slice(0, 10),
+          category: "சந்தா (Annual Dues)",
+          amount: pending,
+          mode: "Cash (Ward Collector)"
+        });
+        saveState();
+        refreshAllViews(famId);
+        showToast(`₹${pending} ரொக்க வசூல் ஆன்லைனில் பதிவு செய்யப்பட்டது`);
+      }, family.anbiyam);
+    }
+
+    // ==================== DIRECT CONSOLIDATED PDF DOWNLOAD (WARD & TREASURER) ====================
+    function downloadConsolidatedPDF(scope) {
+      const selectedAnbiyam = document.getElementById("collectorAnbiyamSelect")?.value || appState.anbiyams[0];
+      const families = scope === "WARD"
+        ? appState.families.filter(f => f.anbiyam === selectedAnbiyam)
+        : appState.families;
+
+      const totalDue = families.reduce((s, f) => s + f.annualDue, 0);
+      const totalPaid = families.reduce((s, f) => s + f.paidAmount, 0);
+      const totalPending = Math.max(0, totalDue - totalPaid);
+
+      if (window.jspdf && window.jspdf.jsPDF) {
+        try {
+          const { jsPDF } = window.jspdf;
+          const doc = new jsPDF({ orientation: "landscape", unit: "mm", format: "a4" });
+          const cleanAscii = (str) => {
+            const match = String(str || "").match(/\(([^)]+)\)/);
+            return match ? match[1] : String(str || "").replace(/[^ -~]/g, "").trim() || "-";
+          };
+
+          doc.setFillColor(15, 37, 68);
+          doc.rect(0, 0, 297, 26, "F");
+          doc.setTextColor(255, 255, 255);
+          doc.setFontSize(15);
+          doc.text("Our Lady of Fatima Church, Vridhachalam", 14, 11);
+          doc.setFontSize(10);
+          doc.setTextColor(224, 188, 75);
+          doc.text("Archdiocese of Pondicherry - Cuddalore | Consolidated Fund Report", 14, 18);
+
+          doc.setTextColor(15, 37, 68);
+          doc.setFontSize(11);
+          const scopeLabel = scope === "WARD"
+            ? `Ward Collector Anbiyam Report: ${cleanAscii(selectedAnbiyam)}`
+            : "Treasurer Consolidated Report: All Anbiyams";
+          doc.text(scopeLabel, 14, 34);
+          doc.setFontSize(9);
+          doc.text(
+            `Generated: ${new Date().toLocaleDateString("en-IN")}   |   Families: ${families.length}   |   Total Due: Rs.${totalDue}   |   Paid: Rs.${totalPaid}   |   Pending: Rs.${totalPending}`,
+            14,
+            40
+          );
+
+          const bodyRows = families.map((f, idx) => {
+            const pending = Math.max(0, f.annualDue - f.paidAmount);
+            return [
+              idx + 1,
+              f.id,
+              cleanAscii(f.anbiyam),
+              cleanAscii(f.headName),
+              f.mobile || "-",
+              cleanAscii(f.address),
+              (f.members || []).length,
+              `Rs.${f.annualDue}`,
+              `Rs.${f.paidAmount}`,
+              `Rs.${pending}`
+            ];
+          });
+
+          doc.autoTable({
+            startY: 45,
+            head: [["#", "ID", "Anbiyam", "Family Head", "Mobile", "Address", "Members", "Annual Due", "Paid", "Pending"]],
+            body: bodyRows,
+            theme: "grid",
+            headStyles: { fillColor: [15, 37, 68], textColor: [255, 255, 255], fontSize: 8.5 },
+            bodyStyles: { fontSize: 8, textColor: [25, 25, 25] },
+            alternateRowStyles: { fillColor: [250, 249, 246] }
+          });
+
+          const fileName = scope === "WARD"
+            ? `Anbiyam_Consolidated_Report_${new Date().toISOString().slice(0, 10)}.pdf`
+            : `All_Anbiyam_Treasurer_Consolidated_${new Date().toISOString().slice(0, 10)}.pdf`;
+          doc.save(fileName);
+          showToast(`PDF பதிவிறக்கம் செய்யப்பட்டது: ${fileName}`);
+          return;
+        } catch (err) {
+          console.error("jsPDF error, falling back to print view:", err);
+        }
+      }
+
+      const reportTitle = scope === "WARD"
+        ? `அன்பிய ஒருங்கிணைந்த அறிக்கை - ${selectedAnbiyam}`
+        : "அனைத்து அன்பியங்களின் ஒருங்கிணைந்த நிதி அறிக்கை (All Anbiyam Consolidated Report)";
+      const rowsHtml = families.map((f, index) => {
+        const pending = Math.max(0, f.annualDue - f.paidAmount);
+        const membersNames = (f.members || []).map(m => m.name).join(", ");
+        return `
+          <tr>
+            <td>${index + 1}</td>
+            <td>${f.anbiyam}</td>
+            <td><strong>${f.headName}</strong><br/><small>${f.address || ""}</small></td>
+            <td>${f.mobile || "-"}</td>
+            <td>${membersNames || "-"} (${(f.members || []).length})</td>
+            <td>₹${f.annualDue}</td>
+            <td>₹${f.paidAmount}</td>
+            <td>₹${pending}</td>
+          </tr>
+        `;
+      }).join("");
+
+      const printWin = window.open("", "_blank", "width=1000,height=750");
+      if (!printWin) return;
+      printWin.document.write(`
+        <!DOCTYPE html>
+        <html lang="ta">
+        <head><meta charset="UTF-8" /><title>${reportTitle}</title>
+        <style>body{font-family:Arial,sans-serif;padding:20px;color:#0F2544}table{width:100%;border-collapse:collapse;font-size:12px}th,td{border:1px solid #ccc;padding:8px}th{background:#0F2544;color:#fff}</style>
+        </head><body>
+        <h2>தூய பாத்திமா அன்னை ஆலயம், விருத்தாச்சலம் - ${reportTitle}</h2>
+        <p>மொத்த குடும்பங்கள்: ${families.length} | மொத்த வசூல்: ₹${totalPaid} | நிலுவை: ₹${totalPending}</p>
+        <table><thead><tr><th>#</th><th>அன்பியம்</th><th>குடும்பத் தலைவர் & முகவரி</th><th>கைபேசி</th><th>உறுப்பினர்கள்</th><th>சந்தா</th><th>செலுத்தியது</th><th>நிலுவை</th></tr></thead>
+        <tbody>${rowsHtml}</tbody></table>
+        <script>window.onload=function(){window.print();}<\/script>
+        </body></html>
+      `);
+      printWin.document.close();
+    }
+
+    function printSingleReceipt(famId, receiptNo) {
+      const family = appState.families.find(f => f.id === famId);
+      const receipt = family?.receipts.find(r => r.receiptNo === receiptNo);
+      if (!family || !receipt) return;
+      const w = window.open("", "_blank", "width=700,height=550");
+      if (!w) return;
+      w.document.write(`
+        <html><head><title>Receipt ${receipt.receiptNo}</title>
+        <style>body{font-family:Arial,sans-serif;padding:24px;color:#0F2544}.box{border:2px solid #0F2544;padding:20px;border-radius:10px}</style>
+        </head><body>
+        <div class="box">
+          <h2 style="margin:0;text-align:center;">தூய பாத்திமா அன்னை ஆலயம், விருத்தாச்சலம்</h2>
+          <p style="text-align:center;margin:4px 0 16px;">கடலூர் - புதுவை உயர் மறைமாவட்டம் | பங்களிப்பு ரசீது (Contribution Receipt)</p>
+          <p><strong>ரசீது எண் (Receipt No):</strong> ${receipt.receiptNo}</p>
+          <p><strong>தேதி (Date):</strong> ${receipt.date}</p>
+          <p><strong>அன்பியம் (Anbiyam):</strong> ${family.anbiyam}</p>
+          <p><strong>குடும்பத் தலைவர் (Family Head):</strong> ${family.headName}</p>
+          <p><strong>கைபேசி / முகவரி:</strong> ${family.mobile} | ${family.address}</p>
+          <p><strong>வகை (Category):</strong> ${receipt.category} (${receipt.mode})</p>
+          <h3>தொகை (Amount Paid): ₹${receipt.amount.toLocaleString("en-IN")}</h3>
+        </div>
+        <script>window.onload=function(){window.print();}<\/script>
+        </body></html>
+      `);
+      w.document.close();
+    }
+
+    function refreshAllViews(preserveFamId) {
+      populateAnbiyamSelectors();
+      populateMemberFamilyDropdown();
+      renderQuickContributeDropdowns();
+      updateMemberPortalVisibility();
+      renderTreasurerView();
+      onCollectorAnbiyamChange(preserveFamId);
+    }
+
+    function initApp() {
+      localStorage.setItem(CLOUD_URL_KEY, DEFAULT_FIREBASE_RTDB_URL);
+      updateLeaderAuthUI();
+      refreshAllViews();
+      pullStateFromCloud(true).then(() => {
+        startRealtimeSyncStream();
+      });
+    }
+
+    window.safeRunApp = function (fn) {
+      try {
+        if (typeof fn === "function") fn();
+      } catch (err) {
+        console.error("App execution guard caught error:", err);
+      }
+    };
+
+    document.addEventListener("DOMContentLoaded", () => {
+      window.safeRunApp(() => {
+        if (typeof initApp === "function") {
+          initApp();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
